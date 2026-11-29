@@ -5,7 +5,7 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-## Unreleased
+## 0.7.1 - 2026-11-29
 
 The module works under a nonce-based Content-Security-Policy
 (`script-src 'self' 'nonce-…'`), issue #23.
@@ -20,8 +20,25 @@ The module works under a nonce-based Content-Security-Policy
   (`mix phoenix_kit.update`), on every page that carries the compose form:
   without the file a click on a recipient suggestion can miss, because the
   field loses the focus first.
+- **The Mail settings page (`/dashboard/inbox-settings`) now draws core's user
+  dashboard shell** instead of the host's layout chrome (PR #22). A host that
+  styled this page through its own layout sees core's header and sidebar there,
+  as on core's other `/dashboard/…` pages.
+
+### Fixed
+
+- **Mail settings page without header and sidebar** (PR #22). The page went
+  through `LayoutWrapper.app_layout`, which gives the admin shell to admin paths
+  only and hands `/dashboard/…` to the host's layout, so a host whose layout is
+  a bare `<main>` showed it with no navigation. It now renders
+  `PhoenixKitWeb.Layouts.dashboard`, like core's own dashboard pages.
 
 ### Changed
+
+- Dependencies updated in `mix.lock` (development and tests only; a host
+  resolves its own): `db_connection` 2.10.3, which clears the advisory
+  `mix hex.audit` reported for 2.10.2, and the suite now runs against core
+  3.10.0.
 
 - **No inline event handler is left.** The recipient suggestions and the rows
   of the recipient picker said `onmousedown="event.preventDefault()"`, which a
