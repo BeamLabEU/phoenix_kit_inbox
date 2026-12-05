@@ -148,8 +148,9 @@ defmodule PhoenixKitInbox.Notify do
       Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
       :error
   catch
-    # Called from the send task between the outcome and its broadcast: an
-    # exit or a throw here must not cost the pages their update.
+    # Called between a send's outcome and its broadcast (in the send task,
+    # or in the sender's process when the task could not start): an exit or
+    # a throw here must not cost the pages their update.
     kind, reason ->
       Logger.warning("[Inbox] activity logging failed: #{Exception.format_banner(kind, reason)}")
       :error
