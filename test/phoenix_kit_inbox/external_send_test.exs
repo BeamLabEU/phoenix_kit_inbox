@@ -1037,7 +1037,7 @@ defmodule PhoenixKitInbox.ExternalSendTest do
       stored = inspect(activity.metadata)
       refute stored =~ "example.com"
       refute stored =~ "mx.remote.test"
-      refute stored =~ "550"
+      refute stored =~ "refused"
 
       # Core turned it into the sender's notification.
       assert notified(activity.uuid) == [ctx.alice.uuid]
@@ -1062,12 +1062,19 @@ defmodule PhoenixKitInbox.ExternalSendTest do
       {message, uuids} = pending_send(ctx)
       before = length(send_failed(message.uuid))
 
-      Repo.update_all(from(r in ExternalRecipient, where: r.message_uuid == ^message.uuid),
-        set: [status: "sent"]
-      )
+      # The rows change hands while the transport is at work: its failure
+      # then writes nothing, so there is nothing to tell.
+      outbound_result(fn _email, _integration, _opts ->
+        Repo.update_all(from(r in ExternalRecipient, where: r.message_uuid == ^message.uuid),
+          set: [status: "sent"]
+        )
+
+        {:error, :smtp_down}
+      end)
 
       External.deliver_now(message, uuids, ctx.scope, ctx.alice_mb)
 
+      assert Enum.all?(rows(message), &(&1.status == "sent"))
       assert length(send_failed(message.uuid)) == before
     end
   end

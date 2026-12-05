@@ -448,10 +448,10 @@ defmodule PhoenixKitInbox.External do
   end
 
   # `scope` is whoever made this attempt — the sender, or the writer who
-  # pressed "Send again": the one told when it failed.
+  # pressed "Retry": the one told when it failed.
   defp finish(message, uuids, result, scope) do
-    # Told before the broadcast: a page that reloads on it finds the
-    # notification already there.
+    # Told before the broadcast, so whoever waits for the broadcast finds
+    # the whole outcome written.
     if record_outcome(message, uuids, result) == :failed,
       do: Notify.send_failed(message, attempt_user(scope))
 

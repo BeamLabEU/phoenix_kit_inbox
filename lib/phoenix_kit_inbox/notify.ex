@@ -100,9 +100,9 @@ defmodule PhoenixKitInbox.Notify do
   @doc """
   Tells the user whose send failed: an `inbox.send_failed` activity that core
   turns into their in-app notification, leading to the message in the
-  sending mailbox — where the reason and "Send again" are. Without it a
-  failure shows only on the Inbox pages (the Outbox badge), which the sender
-  may have left.
+  sending mailbox — where the reason and, when a retry is on offer, "Retry"
+  are. Without it a failure shows only on the Inbox pages (the Outbox badge),
+  which the sender may have left.
 
   `user_uuid` is whoever made the attempt (the sender, or the writer who
   retried); with none, the message's sender. The activity has no actor: the
@@ -146,6 +146,12 @@ defmodule PhoenixKitInbox.Notify do
   rescue
     e ->
       Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
+      :error
+  catch
+    # Called from the send task between the outcome and its broadcast: an
+    # exit or a throw here must not cost the pages their update.
+    kind, reason ->
+      Logger.warning("[Inbox] activity logging failed: #{Exception.format_banner(kind, reason)}")
       :error
   end
 
