@@ -1,7 +1,8 @@
 defmodule PhoenixKitInbox.Notify do
   @moduledoc """
   Side effects that fire after a message is delivered — activity logging,
-  in-app notifications, and the optional email nudge.
+  in-app notifications, and the optional email nudge — and the sender's
+  notification of an external send that failed (`send_failed/2`).
 
   Everything here is **best effort**. A notification that fails must never
   unsend a message that is already committed, so every function rescues, logs,
@@ -94,6 +95,71 @@ defmodule PhoenixKitInbox.Notify do
   def message_recorded(%Message{} = message, counts) do
     log_sent(message, 0, counts)
     :ok
+  end
+
+  @doc """
+  Tells the user whose send failed: an `inbox.send_failed` activity that core
+  turns into their in-app notification, leading to the message in the
+  sending mailbox — where the reason and "Send again" are. Without it a
+  failure shows only on the Inbox pages (the Outbox badge), which the sender
+  may have left.
+
+  `user_uuid` is whoever made the attempt (the sender, or the writer who
+  retried); with none, the message's sender. The activity has no actor: the
+  send runs in a task, and core notifies nobody of their own action. Its
+  metadata carries the subject and no address or transport answer.
+
+  A send whose outcome could not be recorded stays pending and tells nobody
+  — it may have gone out.
+  """
+  @spec send_failed(Message.t(), String.t() | nil) :: :ok
+  def send_failed(%Message{} = message, user_uuid \\ nil) do
+    case user_uuid || message.sender_user_uuid do
+      nil -> :ok
+      target -> log_send_failed(message, to_string(target))
+    end
+
+    :ok
+  end
+
+  defp log_send_failed(message, target_uuid) do
+    if Code.ensure_loaded?(PhoenixKit.Activity) do
+      locale = user_locale(target_uuid)
+
+      PhoenixKit.Activity.log(%{
+        action: "inbox.send_failed",
+        module: "inbox",
+        mode: "auto",
+        actor_uuid: nil,
+        resource_type: "inbox_message",
+        resource_uuid: message.uuid,
+        target_uuid: target_uuid,
+        metadata: %{
+          "subject" => message.subject,
+          "notification_text" => send_failed_text(message, locale),
+          "notification_icon" => "hero-exclamation-triangle",
+          "notification_link" =>
+            Paths.message_path(message.sender_mailbox_uuid, message.uuid, locale: locale)
+        }
+      })
+    end
+  rescue
+    e ->
+      Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
+      :error
+  end
+
+  defp send_failed_text(message, locale) do
+    RecipientLocale.in_locale(locale, fn ->
+      subject =
+        case message.subject do
+          nil -> gettext("(no subject)")
+          "" -> gettext("(no subject)")
+          subject -> subject
+        end
+
+      gettext("Not delivered: %{subject}", subject: subject)
+    end)
   end
 
   # The audit line for "this user sent a message": kept forever, and therefore

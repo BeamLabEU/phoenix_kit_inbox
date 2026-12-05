@@ -90,6 +90,7 @@ defmodule PhoenixKitInbox.External do
   alias PhoenixKitInbox.ExternalReason
   alias PhoenixKitInbox.Identities
   alias PhoenixKitInbox.Mailboxes
+  alias PhoenixKitInbox.Notify
   alias PhoenixKitInbox.Outbound
   alias PhoenixKitInbox.Schemas.Delivery
   alias PhoenixKitInbox.Schemas.ExternalRecipient
@@ -382,7 +383,7 @@ defmodule PhoenixKitInbox.External do
 
       {:error, reason} ->
         Logger.error("[Inbox] could not start the external send: #{inspect(reason)}")
-        finish(message, uuids, {:error, :not_started})
+        finish(message, uuids, {:error, :not_started}, scope)
         :ok
     end
   end
@@ -419,7 +420,7 @@ defmodule PhoenixKitInbox.External do
             Outbound.deliver(email, context(message, identity, scope))
           end
 
-        finish(message, Enum.map(rows, & &1.uuid), result)
+        finish(message, Enum.map(rows, & &1.uuid), result, scope)
         :ok
     end
   end
@@ -446,14 +447,25 @@ defmodule PhoenixKitInbox.External do
     }
   end
 
-  defp finish(message, uuids, result) do
-    record_outcome(message, uuids, result)
+  # `scope` is whoever made this attempt — the sender, or the writer who
+  # pressed "Send again": the one told when it failed.
+  defp finish(message, uuids, result, scope) do
+    # Told before the broadcast: a page that reloads on it finds the
+    # notification already there.
+    if record_outcome(message, uuids, result) == :failed,
+      do: Notify.send_failed(message, attempt_user(scope))
+
     broadcast(message)
+    :ok
   end
+
+  defp attempt_user(%Scope{user: %{uuid: uuid}}) when not is_nil(uuid), do: to_string(uuid)
+  defp attempt_user(_scope), do: nil
 
   # The rows and the sender's copy change together: both or neither. A pair
   # that did not commit leaves the rows pending (see the rescue), never rows
-  # sent with the copy stranded in Outbox.
+  # sent with the copy stranded in Outbox. Answers `:failed` only when rows
+  # were written as failed just now — what the sender is then told about.
   defp record_outcome(message, uuids, result) do
     now = now()
 
@@ -471,21 +483,24 @@ defmodule PhoenixKitInbox.External do
           [status: "failed", error: describe_error(reason), attempted_at: now]
       end
 
-    {:ok, :ok} =
+    {:ok, count} =
       repo().transaction(fn ->
-        {_count, _} =
+        {count, _} =
           from(r in ExternalRecipient, where: r.uuid in ^uuids and r.status == "pending")
           |> repo().update_all(set: changes)
 
         release_from_outbox(message)
+        count
       end)
 
-    :ok
+    if match?({:error, _}, result) and count > 0, do: :failed, else: :recorded
   rescue
     # The email went (or not) — the rows stay pending, which reads as
     # "unknown, check the email log" after a while; never as failed, which
     # would offer a retry of something that may have been sent.
-    e -> Logger.error("[Inbox] could not record the external send: #{Exception.message(e)}")
+    e ->
+      Logger.error("[Inbox] could not record the external send: #{Exception.message(e)}")
+      :unrecorded
   end
 
   # The sender's copy leaves Outbox once no external row of the message is

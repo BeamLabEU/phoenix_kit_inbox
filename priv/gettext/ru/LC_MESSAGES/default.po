@@ -1813,3 +1813,8 @@ msgstr "Готово"
 #, elixir-autogen, elixir-format
 msgid "No address"
 msgstr "Нет адреса"
+
+#: lib/phoenix_kit_inbox/notify.ex:161
+#, elixir-autogen, elixir-format
+msgid "Not delivered: %{subject}"
+msgstr "Не доставлено: %{subject}"
