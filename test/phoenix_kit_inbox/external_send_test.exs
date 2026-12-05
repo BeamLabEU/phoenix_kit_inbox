@@ -8,11 +8,13 @@ defmodule PhoenixKitInbox.ExternalSendTest do
   use PhoenixKitInbox.DataCase, async: false
 
   alias PhoenixKit.Integrations
+  alias PhoenixKit.Utils.RecipientLocale
   alias PhoenixKitInbox.Body
   alias PhoenixKitInbox.External
   alias PhoenixKitInbox.Identities
   alias PhoenixKitInbox.Mailboxes
   alias PhoenixKitInbox.Messages
+  alias PhoenixKitInbox.Paths
   alias PhoenixKitInbox.Schemas.Attachment
   alias PhoenixKitInbox.Schemas.ExternalRecipient
   alias PhoenixKitInbox.Schemas.Message
@@ -83,6 +85,32 @@ defmodule PhoenixKitInbox.ExternalSendTest do
   end
 
   defp rows(message), do: External.list(message.uuid)
+
+  # The `inbox.send_failed` activities of a message, oldest first.
+  defp send_failed(message_uuid) do
+    from(a in "phoenix_kit_activities",
+      where:
+        a.action == "inbox.send_failed" and a.resource_uuid == type(^message_uuid, :binary_id),
+      order_by: [asc: a.inserted_at, asc: a.uuid],
+      select: %{
+        uuid: type(a.uuid, :binary_id),
+        module: a.module,
+        actor_uuid: type(a.actor_uuid, :binary_id),
+        target_uuid: type(a.target_uuid, :binary_id),
+        metadata: a.metadata
+      }
+    )
+    |> Repo.all()
+  end
+
+  # Who got a notification of the activity.
+  defp notified(activity_uuid) do
+    from(n in "phoenix_kit_notifications",
+      where: n.activity_uuid == type(^activity_uuid, :binary_id),
+      select: type(n.recipient_uuid, :binary_id)
+    )
+    |> Repo.all()
+  end
 
   # A send whose task has not run yet: the first attempt failed, and its
   # rows are taken back to pending — then the test runs the task's body.
@@ -415,6 +443,22 @@ defmodule PhoenixKitInbox.ExternalSendTest do
       await_external(message.uuid)
       assert_received {:outbound, _, _, opts}
       assert opts[:user_uuid] == carol.uuid
+    end
+
+    test "a retry by another writer that fails tells that writer", ctx do
+      carol = user_fixture()
+      grant_fixture(ctx.desk, carol, "write")
+      outbound_result({:error, :smtp_down})
+      {:ok, message} = desk_send(ctx, ctx.scope)
+      emails_module_enabled!()
+
+      assert {:ok, :pending} =
+               Messages.retry_external(scope_for(carol, @external), ctx.desk, message.uuid)
+
+      await_external(message.uuid)
+
+      assert message.uuid |> send_failed() |> Enum.map(& &1.target_uuid) ==
+               [ctx.alice.uuid, carol.uuid]
     end
 
     test "a retry checks inbox.send_external again", ctx do
@@ -968,6 +1012,73 @@ defmodule PhoenixKitInbox.ExternalSendTest do
     end
   end
 
+  describe "a send that failed" do
+    test "tells its sender, with a link to the message in the sending mailbox", ctx do
+      outbound_result(
+        {:error, {:transport_failed, "550 mx.remote.test refused client@example.com"}}
+      )
+
+      {:ok, message} = send_mail(ctx, %{})
+
+      assert [activity] = send_failed(message.uuid)
+      assert activity.target_uuid == ctx.alice.uuid
+      assert activity.actor_uuid == nil
+      assert activity.module == "inbox"
+
+      assert activity.metadata["notification_text"] == "Not delivered: Offer"
+      assert activity.metadata["notification_icon"] == "hero-exclamation-triangle"
+
+      assert activity.metadata["notification_link"] ==
+               Paths.message_path(ctx.alice_mb.uuid, message.uuid,
+                 locale: RecipientLocale.for_rendering(ctx.alice)
+               )
+
+      # The subject only: no address, nothing of the transport's answer.
+      stored = inspect(activity.metadata)
+      refute stored =~ "example.com"
+      refute stored =~ "mx.remote.test"
+      refute stored =~ "refused"
+
+      # Core turned it into the sender's notification.
+      assert notified(activity.uuid) == [ctx.alice.uuid]
+    end
+
+    test "names a message without a subject", ctx do
+      outbound_result({:error, :smtp_down})
+      {:ok, message} = send_mail(ctx, %{"subject" => ""})
+
+      assert [activity] = send_failed(message.uuid)
+      assert activity.metadata["notification_text"] == "Not delivered: (no subject)"
+    end
+
+    test "a send that went out tells nobody", ctx do
+      {:ok, message} = send_mail(ctx, %{})
+
+      assert Enum.all?(rows(message), &(&1.status == "sent"))
+      assert send_failed(message.uuid) == []
+    end
+
+    test "rows that are no longer pending are not failed and tell nobody", ctx do
+      {message, uuids} = pending_send(ctx)
+      before = length(send_failed(message.uuid))
+
+      # The rows change hands while the transport is at work: its failure
+      # then writes nothing, so there is nothing to tell.
+      outbound_result(fn _email, _integration, _opts ->
+        Repo.update_all(from(r in ExternalRecipient, where: r.message_uuid == ^message.uuid),
+          set: [status: "sent"]
+        )
+
+        {:error, :smtp_down}
+      end)
+
+      External.deliver_now(message, uuids, ctx.scope, ctx.alice_mb)
+
+      assert Enum.all?(rows(message), &(&1.status == "sent"))
+      assert length(send_failed(message.uuid)) == before
+    end
+  end
+
   describe "retry" do
     setup ctx do
       outbound_result({:error, :smtp_down})
@@ -1025,6 +1136,27 @@ defmodule PhoenixKitInbox.ExternalSendTest do
 
       assert [_] = Messages.list_folder(ctx.alice_mb.uuid, "outbox")
       assert Messages.list_folder(ctx.alice_mb.uuid, "sent") == []
+    end
+
+    test "a retry that fails again tells the sender again", ctx do
+      outbound_result({:error, :smtp_still_down})
+      assert [_] = send_failed(ctx.message.uuid)
+
+      assert Messages.retry_external(ctx.scope, ctx.alice_mb, ctx.message.uuid) ==
+               {:ok, :pending}
+
+      await_external(ctx.message.uuid)
+
+      assert [_, _] = send_failed(ctx.message.uuid)
+    end
+
+    test "a retry that goes through tells nobody", ctx do
+      assert Messages.retry_external(ctx.scope, ctx.alice_mb, ctx.message.uuid) ==
+               {:ok, :pending}
+
+      await_external(ctx.message.uuid)
+
+      assert [_] = send_failed(ctx.message.uuid)
     end
 
     test "is offered only while every log row failed", ctx do

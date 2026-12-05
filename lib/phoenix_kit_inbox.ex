@@ -357,9 +357,10 @@ defmodule PhoenixKitInbox do
   @doc """
   Notification types this module contributes.
 
-  One toggle: a user who mutes "Inbox" stops getting in-app notifications for
-  new messages. The `actions` list must match the action strings
-  `PhoenixKitInbox.Notify` emits.
+  Two toggles: a user who mutes "Inbox" stops getting in-app notifications for
+  new messages; "Undelivered email" is separate, so muting new messages does
+  not hide a send of their own that failed. The `actions` lists must match
+  the action strings `PhoenixKitInbox.Notify` emits.
   """
   def notification_types do
     [
@@ -368,6 +369,13 @@ defmodule PhoenixKitInbox do
         label: "Inbox",
         description: "New messages in your mailboxes",
         actions: ["inbox.message_received"],
+        default: true
+      },
+      %{
+        key: "inbox_undelivered",
+        label: "Undelivered email",
+        description: "An email you sent to outside addresses was not delivered",
+        actions: ["inbox.send_failed"],
         default: true
       }
     ]

@@ -122,10 +122,13 @@ defmodule PhoenixKitInboxTest do
   end
 
   test "notification_types actions match what Notify actually emits" do
-    [type] = PhoenixKitInbox.notification_types()
+    [type, undelivered] = PhoenixKitInbox.notification_types()
 
     assert type.key == "inbox"
     assert "inbox.message_received" in type.actions
+
+    assert undelivered.key == "inbox_undelivered"
+    assert undelivered.actions == ["inbox.send_failed"]
   end
 
   test "enabled? degrades to false rather than raising when the DB is unavailable" do
