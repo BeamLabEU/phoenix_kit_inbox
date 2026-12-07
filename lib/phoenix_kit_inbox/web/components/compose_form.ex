@@ -603,8 +603,11 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   defp resuggest(%{assigns: %{list: %{kind: :picker}, recipient_sources: []}} = socket),
     do: assign(socket, list: nil)
 
-  defp resuggest(%{assigns: %{list: %{kind: :picker, role: role}}} = socket),
-    do: open_picker(socket, role)
+  # An open menu is asked again with what its search field and tab hold: the
+  # field keeps the text on screen, so a list of everyone under it would be a
+  # list the person did not ask for.
+  defp resuggest(%{assigns: %{list: %{kind: :picker} = list}} = socket),
+    do: reopen_picker(socket, list, list[:query] || "")
 
   defp resuggest(socket), do: socket
 
@@ -1063,14 +1066,10 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   def handle_event(
         "picker_search",
         %{"q" => query},
-        %{assigns: %{list: %{kind: :picker, role: role} = list}} = socket
+        %{assigns: %{list: %{kind: :picker} = list}} = socket
       )
       when is_binary(query) do
-    query = String.slice(query, 0, @query_max)
-    socket = open_picker(socket, role, query)
-
-    {:noreply,
-     assign(socket, :list, Map.merge(socket.assigns.list, %{tab: list[:tab], query: query}))}
+    {:noreply, reopen_picker(socket, list, String.slice(query, 0, @query_max))}
   end
 
   # A press outside the field and its lists, or Escape: the menu (or the
@@ -1879,6 +1878,12 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
     |> assign(recipient_error: nil)
     |> assign_list(role, :picker, entries)
     |> shown_addresses()
+  end
+
+  # The menu of `list` asked again for `query`, on the same line and tab.
+  defp reopen_picker(socket, %{role: role} = list, query) do
+    socket = open_picker(socket, role, query)
+    assign(socket, :list, Map.merge(socket.assigns.list, %{tab: list[:tab], query: query}))
   end
 
   # The menu shows where a letter to each person would go: an account's

@@ -631,6 +631,26 @@ defmodule PhoenixKitInbox.Web.ComposeFormCompactTest do
       refute has_element?(view, "#compose-demo-to-menu button", "Carol")
     end
 
+    test "a refresh asks the open menu again with its search and tab", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft(ctx))
+      open_menu(view, "to")
+      forge(view, "picker_search", %{"q" => "dave"})
+      forge(view, "picker_tab", %{"group" => "Client"})
+
+      Phoenix.LiveView.send_update(view.pid, ComposeForm, id: "demo", refresh: true)
+
+      assert attr(view, "#compose-demo-to-menu-q", "value") == ["dave"]
+      assert texts(view, "#compose-demo-to-menu [aria-selected=true][role=tab]") == ["Client"]
+      assert [row] = texts(view, "#compose-demo-to-menu button[role=option]")
+      assert row =~ "Dave"
+
+      # A new scope rebuilds it the same way.
+      send(view.pid, {:test_assigns, %{scope: scope_for(ctx.alice, ["inbox"])}})
+      assert attr(view, "#compose-demo-to-menu-q", "value") == ["dave"]
+      assert [row] = texts(view, "#compose-demo-to-menu button[role=option]")
+      assert row =~ "Dave"
+    end
+
     test "the menu carries the fit-height hook only when the host asks", %{conn: conn} = ctx do
       view = mount_form(ctx, conn, draft(ctx))
       open_menu(view, "to")
