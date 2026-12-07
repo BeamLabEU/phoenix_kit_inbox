@@ -1808,3 +1808,8 @@ msgstr "Valmis"
 #, elixir-autogen, elixir-format
 msgid "No address"
 msgstr "Aadress puudub"
+
+#: lib/phoenix_kit_inbox/notify.ex:168
+#, elixir-autogen, elixir-format
+msgid "Not delivered: %{subject}"
+msgstr "Kohale toimetamata: %{subject}"

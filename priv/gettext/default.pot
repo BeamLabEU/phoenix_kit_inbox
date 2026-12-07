@@ -1808,3 +1808,8 @@ msgstr ""
 #, elixir-autogen, elixir-format
 msgid "No address"
 msgstr ""
+
+#: lib/phoenix_kit_inbox/notify.ex:168
+#, elixir-autogen, elixir-format
+msgid "Not delivered: %{subject}"
+msgstr ""
