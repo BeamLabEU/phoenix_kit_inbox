@@ -651,6 +651,21 @@ defmodule PhoenixKitInbox.Web.ComposeFormCompactTest do
       assert row =~ "Dave"
     end
 
+    test "leaving the compact layout drops a searched menu's filter", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft(ctx))
+      open_menu(view, "to")
+      forge(view, "picker_search", %{"q" => "dave"})
+      forge(view, "picker_tab", %{"group" => "Client"})
+
+      # The default picker has no search box or tabs, so it must show everyone
+      # again rather than stay stuck on the compact menu's search.
+      send(view.pid, {:test_assigns, %{compact: false}})
+
+      refute menu?(view, "to")
+      assert has_element?(view, "#compose-demo-to-suggestions button", "Carol")
+      assert has_element?(view, "#compose-demo-to-suggestions button", "Dave")
+    end
+
     test "the menu carries the fit-height hook only when the host asks", %{conn: conn} = ctx do
       view = mount_form(ctx, conn, draft(ctx))
       open_menu(view, "to")

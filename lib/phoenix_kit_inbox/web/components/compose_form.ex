@@ -565,8 +565,18 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
     do: Map.take(socket.assigns, [:scope, :recipient_sources, :member_suggestions, :compact])
 
   # A parent that is back to the draft the form has has taken back what it
-  # offered during the send.
-  defp forget_pending_draft(socket), do: assign(socket, :pending_draft, nil)
+  # offered during the send (a waiting draft, or a keyed retext from its
+  # `draft` attribute — not an explicit `send_update(retext: ...)`, whose
+  # parent still renders the old `draft`).
+  defp forget_pending_draft(socket) do
+    pending_retext =
+      case socket.assigns[:pending_retext] do
+        {_draft, false} -> nil
+        other -> other
+      end
+
+    assign(socket, pending_draft: nil, pending_key: nil, pending_retext: pending_retext)
+  end
 
   # The draft the parent offered while a send ran, once the answer is in (the
   # letter went, or it failed): the form opens it as it would have then. Not
@@ -603,11 +613,15 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   defp resuggest(%{assigns: %{list: %{kind: :picker}, recipient_sources: []}} = socket),
     do: assign(socket, list: nil)
 
-  # An open menu is asked again with what its search field and tab hold: the
-  # field keeps the text on screen, so a list of everyone under it would be a
-  # list the person did not ask for.
-  defp resuggest(%{assigns: %{list: %{kind: :picker} = list}} = socket),
+  # An open compact menu is asked again with what its search field and tab
+  # hold: the field keeps the text on screen, so a list of everyone under it
+  # would be a list the person did not ask for. The default layout has no
+  # search field or tabs, so switching to it asks for the full list again.
+  defp resuggest(%{assigns: %{compact: true, list: %{kind: :picker} = list}} = socket),
     do: reopen_picker(socket, list, list[:query] || "")
+
+  defp resuggest(%{assigns: %{list: %{kind: :picker, role: role}}} = socket),
+    do: open_picker(socket, role)
 
   defp resuggest(socket), do: socket
 

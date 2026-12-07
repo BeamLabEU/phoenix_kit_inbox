@@ -632,6 +632,36 @@ defmodule PhoenixKitInbox.Web.ComposeFormRetextTest do
       assert_receive {:inbox_compose, "demo", {:sent, %Message{subject: "typed"}}}, 3000
       assert subject(view) == ["typed"]
     end
+
+    test "a keyed retext taken back before the send finishes is not applied",
+         %{conn: conn} = ctx do
+      mode(:hold)
+      view = mount_host(ctx, conn, three_drafts(), %{"letter_key" => "k"})
+      write_text(view)
+      submit(view)
+      assert_receive {:around, task, _}, 2000
+
+      host(view, "assign", "d1")
+      host(view, "assign", "d0")
+      send(task, :stop)
+
+      eventually(fn -> has_element?(view, "[role=alert]", "Stopped by the test.") end)
+      assert subject(view) == ["typed"]
+    end
+
+    test "an explicit retext survives a parent rerender during the send", %{conn: conn} = ctx do
+      mode(:hold)
+      view = mount_host(ctx, conn, three_drafts())
+      write_text(view)
+      submit(view)
+      assert_receive {:around, task, _}, 2000
+
+      host(view, "retext", "d1")
+      render_click(view, "rerender", %{})
+      send(task, :stop)
+
+      eventually(fn -> subject(view) == ["S1"] end)
+    end
   end
 
   describe "the sender after a retext, when the person may choose it" do
