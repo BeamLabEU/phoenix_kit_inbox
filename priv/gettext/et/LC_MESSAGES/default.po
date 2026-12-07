@@ -16,16 +16,18 @@ msgstr ""
 msgid "%{filename} is larger than the upload limit."
 msgstr "Fail %{filename} ületab üleslaadimise piiri."
 
-#: lib/phoenix_kit_inbox/notify.ex:370
+#: lib/phoenix_kit_inbox/notify.ex:443
 #, elixir-autogen, elixir-format
 msgid "%{sender} sent you a message."
 msgstr "%{sender} saatis sulle sõnumi."
 
-#: lib/phoenix_kit_inbox.ex:537
+#: lib/phoenix_kit_inbox.ex:570
 #: lib/phoenix_kit_inbox/attachments/folders.ex:671
-#: lib/phoenix_kit_inbox/notify.ex:242
-#: lib/phoenix_kit_inbox/notify.ex:243
-#: lib/phoenix_kit_inbox/notify.ex:365
+#: lib/phoenix_kit_inbox/notify.ex:163
+#: lib/phoenix_kit_inbox/notify.ex:164
+#: lib/phoenix_kit_inbox/notify.ex:315
+#: lib/phoenix_kit_inbox/notify.ex:316
+#: lib/phoenix_kit_inbox/notify.ex:438
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:693
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:722
 #: lib/phoenix_kit_inbox/web/components/mail_tree.ex:97
@@ -90,7 +92,7 @@ msgstr "Lisa saatja"
 msgid "Add signature"
 msgstr "Lisa allkiri"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:210
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:200
 #, elixir-autogen, elixir-format
 msgid "Added at the end of a message you write from your personal mailbox, after a “-- ” line."
 msgstr "Lisatakse isiklikust postkastist kirjutatud sõnumi lõppu, pärast rida „-- “."
@@ -159,8 +161,8 @@ msgid "Back to mailbox"
 msgstr "Tagasi postkasti"
 
 #: lib/phoenix_kit_inbox/errors.ex:316
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2359
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2845
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2380
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2871
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1069
 #, elixir-autogen, elixir-format
 msgid "Bcc"
@@ -171,7 +173,7 @@ msgstr "Bcc"
 msgid "Broken"
 msgstr "Katki"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2559
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2580
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1125
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:356
 #: lib/phoenix_kit_inbox/web/signature_editor.ex:179
@@ -179,15 +181,15 @@ msgstr "Katki"
 msgid "Cancel"
 msgstr "Tühista"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2470
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2491
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1227
 #, elixir-autogen, elixir-format
 msgid "Cancel upload"
 msgstr "Katkesta üleslaadimine"
 
 #: lib/phoenix_kit_inbox/errors.ex:315
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2349
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2844
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2370
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2870
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1063
 #, elixir-autogen, elixir-format
 msgid "Cc"
@@ -320,8 +322,8 @@ msgstr "Nimekiri on tühi."
 msgid "Forward"
 msgstr "Edasta"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2234
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2245
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2255
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2266
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1031
 #, elixir-autogen, elixir-format
 msgid "From"
@@ -333,6 +335,7 @@ msgid "Grant access"
 msgstr "Anna juurdepääs"
 
 #: lib/phoenix_kit_inbox.ex:199
+#: lib/phoenix_kit_inbox.ex:374
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:831
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:80
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:1191
@@ -350,7 +353,7 @@ msgstr "Ainult rakenduse sees"
 msgid "Its mail connection is missing, disconnected or no longer usable. Fix it, then check again."
 msgstr "Selle meiliühendus puudub, on katkestatud või ei kõlba enam. Paranda see ja kontrolli uuesti."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3183
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3214
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1289
 #, elixir-autogen, elixir-format
 msgid "Larger than the upload limit."
@@ -361,7 +364,7 @@ msgstr "Ületab üleslaadimise piiri."
 #: lib/phoenix_kit_inbox.ex:244
 #: lib/phoenix_kit_inbox.ex:276
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:138
-#: lib/phoenix_kit_inbox/web/settings_live.ex:31
+#: lib/phoenix_kit_inbox/web/settings_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "Mail"
 msgstr "Post"
@@ -372,7 +375,7 @@ msgid "Mail connection (its login is the From address)"
 msgstr "Meiliühendus (selle kasutajanimi on saatja aadress)"
 
 #: lib/phoenix_kit_inbox.ex:288
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:43
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:42
 #, elixir-autogen, elixir-format
 msgid "Mail settings"
 msgstr "Postiseaded"
@@ -399,7 +402,7 @@ msgstr "Postkast „%{name}“ loodud."
 msgid "Mailboxes"
 msgstr "Postkastid"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:273
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:263
 #, elixir-autogen, elixir-format
 msgid "Manage your mail connections"
 msgstr "Halda oma meiliühendusi"
@@ -419,8 +422,8 @@ msgstr "Märgi lugemata"
 msgid "Markdown: **bold**, _italic_, [link](https://…), - lists."
 msgstr "Markdown: **rasvane**, _kursiiv_, [link](https://…), - loendid."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2421
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2422
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2442
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2443
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1099
 #, elixir-autogen, elixir-format
 msgid "Message"
@@ -475,7 +478,7 @@ msgstr "Lisa saatja enda nimi From-nimesse"
 msgid "New message"
 msgstr "Uus sõnum"
 
-#: lib/phoenix_kit_inbox/notify.ex:382
+#: lib/phoenix_kit_inbox/notify.ex:455
 #, elixir-autogen, elixir-format
 msgid "New message: %{subject}"
 msgstr "Uus sõnum: %{subject}"
@@ -505,7 +508,7 @@ msgstr "Saatjaid pole veel."
 msgid "No shared mailboxes yet."
 msgstr "Jagatud postkaste pole veel."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2378
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2399
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1110
 #, elixir-autogen, elixir-format
 msgid "No signature"
@@ -556,7 +559,7 @@ msgstr "Seni kasutad seda postkasti ainult sina."
 msgid "Open"
 msgstr "Ava"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:194
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:184
 #, elixir-autogen, elixir-format
 msgid "Open Inbox"
 msgstr "Ava saabunud"
@@ -571,7 +574,7 @@ msgstr "Isiklikke postkaste ei saa arhiveerida."
 msgid "Read"
 msgstr "Lugemine"
 
-#: lib/phoenix_kit_inbox/notify.ex:372
+#: lib/phoenix_kit_inbox/notify.ex:445
 #, elixir-autogen, elixir-format
 msgid "Read it: %{url}"
 msgstr "Loe seda siit: %{url}"
@@ -600,12 +603,12 @@ msgid "Reply"
 msgstr "Vasta"
 
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1082
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:228
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Reply-To"
 msgstr "Reply-To"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:158
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:150
 #, elixir-autogen, elixir-format
 msgid "Reply-To saved."
 msgstr "Reply-To salvestatud."
@@ -621,7 +624,7 @@ msgid "Revoke"
 msgstr "Võta ära"
 
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:358
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:246
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:236
 #: lib/phoenix_kit_inbox/web/signature_editor.ex:181
 #, elixir-autogen, elixir-format
 msgid "Save"
@@ -642,7 +645,7 @@ msgstr "Otsi"
 msgid "Select any message in the list to view it here."
 msgstr "Vali nimekirjast sõnum, et seda siin vaadata."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1676
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1691
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1160
 #, elixir-autogen, elixir-format
 msgid "Send"
@@ -653,7 +656,7 @@ msgstr "Saada"
 msgid "Send as"
 msgstr "Saatja nimel"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:255
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:245
 #, elixir-autogen, elixir-format
 msgid "Send from your own mail connection. The From address is the connection's login."
 msgstr "Saada oma meiliühenduse kaudu. Saatja aadress on ühenduse kasutajanimi."
@@ -668,7 +671,7 @@ msgstr "Saatja kustutatud."
 msgid "Sender saved."
 msgstr "Saatja salvestatud."
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:253
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:243
 #, elixir-autogen, elixir-format
 msgid "Senders"
 msgstr "Saatjad"
@@ -703,8 +706,8 @@ msgstr "Jagatud postkastid ja kes neid kasutada saab"
 msgid "Shared mailboxes you are given access to appear here."
 msgstr "Siin on jagatud postkastid, millele sulle on juurdepääs antud."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2339
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2376
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2360
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2397
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1105
 #, elixir-autogen, elixir-format
 msgid "Signature"
@@ -726,7 +729,7 @@ msgid "Signature saved."
 msgstr "Allkiri salvestatud."
 
 #: lib/phoenix_kit_inbox/web/mailboxes_live.ex:446
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:208
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:198
 #, elixir-autogen, elixir-format
 msgid "Signatures"
 msgstr "Allkirjad"
@@ -747,14 +750,14 @@ msgstr "Rämpspost"
 msgid "Star"
 msgstr "Märgi tärniga"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2401
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2407
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2422
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2428
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1098
 #, elixir-autogen, elixir-format
 msgid "Subject"
 msgstr "Teema"
 
-#: lib/phoenix_kit_inbox/notify.ex:371
+#: lib/phoenix_kit_inbox/notify.ex:444
 #, elixir-autogen, elixir-format
 msgid "Subject: %{subject}"
 msgstr "Teema: %{subject}"
@@ -764,7 +767,7 @@ msgstr "Teema: %{subject}"
 msgid "Support"
 msgstr "Tugi"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1955
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1976
 #, elixir-autogen, elixir-format
 msgid "That address is inside this application and cannot be added here."
 msgstr "See aadress on selle rakenduse sees ja seda ei saa siia lisada."
@@ -839,13 +842,13 @@ msgstr "Kirja ei õnnestunud selle paigalduse reeglite vastu kontrollida, seega 
 msgid "The email log shows the email may have gone out, so it is not sent again."
 msgstr "E-kirjade logi järgi võis kiri juba välja minna, seega seda uuesti ei saadeta."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2191
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2212
 #: lib/phoenix_kit_inbox/web/compose_live.ex:397
 #, elixir-autogen, elixir-format
 msgid "The signature in the message was edited, so it was left as it is."
 msgstr "Sõnumi allkirja oli muudetud, seega jäeti see nii nagu on."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3186
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3217
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1292
 #, elixir-autogen, elixir-format
 msgid "The upload failed."
@@ -876,7 +879,7 @@ msgstr "Neid manuseid ei saa nendele saajatele saata."
 msgid "These options need the sender's scope."
 msgstr "Need valikud vajavad saatja õigusi."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3185
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3216
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1291
 #, elixir-autogen, elixir-format
 msgid "This file type is not accepted."
@@ -898,14 +901,14 @@ msgid "This message can't be sent again from here."
 msgstr "Seda sõnumit ei saa siit uuesti saata."
 
 #: lib/phoenix_kit_inbox/errors.ex:314
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2306
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2843
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2327
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2869
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1056
 #, elixir-autogen, elixir-format
 msgid "To"
 msgstr "Kellele"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3184
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3215
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1290
 #, elixir-autogen, elixir-format
 msgid "Too many files."
@@ -927,7 +930,7 @@ msgstr "Ootamatu viga: %{reason}"
 msgid "Unseen only"
 msgstr "Ainult lugemata"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2514
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2535
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1239
 #, elixir-autogen, elixir-format
 msgid "Upload files"
@@ -943,7 +946,7 @@ msgstr "Kasuta vaikimisi"
 msgid "Wait for the uploads to finish."
 msgstr "Oota, kuni üleslaadimised lõpevad."
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:230
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:220
 #, elixir-autogen, elixir-format
 msgid "Where replies to your messages go by default: your email, or a shared mailbox you write to."
 msgstr "Kuhu sinu sõnumitele vastused vaikimisi lähevad: sinu e-posti aadress või jagatud postkast, kust kirjutad."
@@ -986,8 +989,8 @@ msgstr "Sul pole selleks õigust."
 #: lib/phoenix_kit_inbox/web/compose_live.ex:959
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:644
 #: lib/phoenix_kit_inbox/web/mailboxes_live.ex:306
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:189
-#: lib/phoenix_kit_inbox/web/settings_live.ex:129
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:179
+#: lib/phoenix_kit_inbox/web/settings_live.ex:161
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to use Inbox."
 msgstr "Sul pole õigust postkasti kasutada."
@@ -997,7 +1000,7 @@ msgstr "Sul pole õigust postkasti kasutada."
 msgid "Your access"
 msgstr "Sinu juurdepääs"
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:137
+#: lib/phoenix_kit_inbox/web/settings_live.ex:169
 #, elixir-autogen, elixir-format
 msgid "Your mail settings"
 msgstr "Sinu postiseaded"
@@ -1142,7 +1145,7 @@ msgstr "Kasutaja %{id}"
 msgid "Edit draft"
 msgstr "Muuda mustandit"
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:168
+#: lib/phoenix_kit_inbox/web/settings_live.ex:200
 #, elixir-autogen, elixir-format
 msgid "A system mail connection people send from their personal mailbox, as “their name | the mail's name”. Each one is open to the roles ticked; the Owner always."
 msgstr "Süsteemne meiliühendus, mille nimel saadetakse isiklikust postkastist kujul „oma nimi | posti nimi“. Iga post on avatud märgitud rollidele; omanikule (Owner) alati."
@@ -1167,7 +1170,7 @@ msgstr "Leia kolleeg"
 msgid "Keep the current connection (it does not work now)"
 msgstr "Jäta praegune ühendus (see ei tööta praegu)"
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:202
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:192
 #, elixir-autogen, elixir-format
 msgid "Manage shared mail"
 msgstr "Ühise posti haldus"
@@ -1207,12 +1210,12 @@ msgstr "Rollid: %{roles}"
 msgid "Sending also needs the “Send to external addresses” permission. Nobody can read this mail here."
 msgstr "Saatmiseks on vaja ka õigust „Saada välisaadressidele“. Seda posti ei saa siin keegi lugeda."
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:166
+#: lib/phoenix_kit_inbox/web/settings_live.ex:198
 #, elixir-autogen, elixir-format
 msgid "Shared mail"
 msgstr "Ühine post"
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:135
+#: lib/phoenix_kit_inbox/web/settings_live.ex:167
 #, elixir-autogen, elixir-format
 msgid "Shared mail is managed by holders of “Manage shared mailboxes”."
 msgstr "Ühist posti haldavad need, kellel on õigus „Halda jagatud postkaste“."
@@ -1257,7 +1260,7 @@ msgstr "Valitud saatja ei ole enam saadaval, seega see lähtestati."
 msgid "You can no longer send from “%{lost}”, so this message is now from “%{name}”."
 msgstr "Sa ei saa enam saata postkastist „%{lost}“, seega läheb see sõnum nüüd postkastist „%{name}“."
 
-#: lib/phoenix_kit_inbox/web/my_settings_live.ex:71
+#: lib/phoenix_kit_inbox/web/my_settings_live.ex:69
 #, elixir-autogen, elixir-format
 msgid "You no longer have access to Inbox."
 msgstr "Sul pole enam õigust postkasti kasutada."
@@ -1279,7 +1282,7 @@ msgstr "Manus pole saadaval"
 msgid "Saving…"
 msgstr "Salvestan…"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1674
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1689
 #: lib/phoenix_kit_inbox/web/compose_live.ex:1156
 #, elixir-autogen, elixir-format
 msgid "Sending…"
@@ -1337,7 +1340,7 @@ msgid_plural "%{count} letters"
 msgstr[0] "%{count} kiri"
 msgstr[1] "%{count} kirja"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2896
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2922
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:830
 #, elixir-autogen, elixir-format
 msgid "All"
@@ -1491,109 +1494,109 @@ msgstr "Näidatud on ainult %{count} uusimat kirja."
 msgid "Show more"
 msgstr "Näita rohkem"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:849
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:866
 #, elixir-autogen, elixir-format
 msgid "%{name} (personal)"
 msgstr "%{name} (isiklik)"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2331
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2352
 #, elixir-autogen, elixir-format
 msgid "+ Bcc"
 msgstr "+ Peidetud koopia"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2323
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2344
 #, elixir-autogen, elixir-format
 msgid "+ Cc"
 msgstr "+ Koopia"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2435
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2456
 #, elixir-autogen, elixir-format
 msgid "Attachments"
 msgstr "Manused"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3189
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3192
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3220
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3223
 #, elixir-autogen, elixir-format
 msgid "File"
 msgstr "Fail"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2317
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2338
 #, elixir-autogen, elixir-format
 msgid "More fields"
 msgstr "Lisaväljad"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2254
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2263
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2275
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2284
 #, elixir-autogen, elixir-format
 msgid "Replies go to %{address}"
 msgstr "Vastused tulevad aadressile %{address}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:920
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:937
 #, elixir-autogen, elixir-format
 msgid "Unavailable sender"
 msgstr "Saatja pole saadaval"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2784
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2805
 #, elixir-autogen, elixir-format
 msgid "Add"
 msgstr "Lisa"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2685
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2772
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2924
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2928
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2706
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2793
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2950
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2954
 #, elixir-autogen, elixir-format
 msgid "Name or email"
 msgstr "Nimi või e-post"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2933
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3065
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2959
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3094
 #, elixir-autogen, elixir-format
 msgid "No addresses found."
 msgstr "Aadresse ei leitud."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3039
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3172
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3068
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3203
 #, elixir-autogen, elixir-format
 msgid "Remove %{name}"
 msgstr "Eemalda: %{name}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1939
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1945
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1960
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1966
 #, elixir-autogen, elixir-format
 msgid "That is not an email address."
 msgstr "See ei ole e-posti aadress."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3122
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3153
 #, elixir-autogen, elixir-format
 msgid "internal"
 msgstr "sisemine"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2451
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2472
 #, elixir-autogen, elixir-format
 msgid "File %{id}"
 msgstr "Fail %{id}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1648
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1663
 #, elixir-autogen, elixir-format
 msgid "%{count} hidden"
 msgid_plural "%{count} hidden"
 msgstr[0] "%{count} peidetud"
 msgstr[1] "%{count} peidetud"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1647
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1662
 #, elixir-autogen, elixir-format
 msgid "%{count} in copy"
 msgid_plural "%{count} in copy"
 msgstr[0] "%{count} koopias"
 msgstr[1] "%{count} koopias"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1695
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1710
 #, elixir-autogen, elixir-format
 msgid "From %{from} → %{to}"
 msgstr "Saatja %{from} → %{to}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1214
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1229
 #, elixir-autogen, elixir-format
 msgid "Remove the files that failed, then send again."
 msgstr "Eemaldage failid, mis ebaõnnestusid, ja saatke uuesti."
@@ -1603,8 +1606,8 @@ msgstr "Eemaldage failid, mis ebaõnnestusid, ja saatke uuesti."
 msgid "Sending was interrupted. Check the sent mail before sending again."
 msgstr "Saatmine katkes. Kontrollige saadetud kirju enne uuesti saatmist."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1652
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:1667
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1682
 #, elixir-autogen, elixir-format
 msgid "outside mail goes to %{addresses}"
 msgstr "väline kiri läheb aadressidele %{addresses}"
@@ -1624,50 +1627,50 @@ msgstr "Valige saatja rakendusest väljapoole jäävate aadresside jaoks."
 msgid "The form has nothing to send."
 msgstr "Vormil pole midagi saata."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2621
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2642
 #, elixir-autogen, elixir-format
 msgid "A recipient here has no address, so nothing can be sent to them. Remove them to send."
 msgstr "Ühel adressaadil pole siin aadressi, seega talle ei saa midagi saata. Eemaldage ta, et saata."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:818
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:835
 #, elixir-autogen, elixir-format
 msgid "Unknown recipient"
 msgstr "Tundmatu adressaat"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1692
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1707
 #, elixir-autogen, elixir-format
 msgid "From %{from}"
 msgstr "Saatja %{from}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1681
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1696
 #, elixir-autogen, elixir-format
 msgid "Where the outside mail goes could not be checked."
 msgstr "Ei õnnestunud kontrollida, kuhu väline kiri läheb."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1650
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:1665
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1680
 #, elixir-autogen, elixir-format
 msgid "outside mail goes out as %{sender}"
 msgstr "väline kiri läheb saatjana %{sender}"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2294
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2315
 #, elixir-autogen, elixir-format
 msgid "This message was already sent earlier, with its earlier text. Nothing was sent again."
 msgstr "See kiri saadeti juba varem, varasema tekstiga. Uuesti midagi ei saadetud."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3072
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3101
 #, elixir-autogen, elixir-format
 msgid "Suggestions"
 msgstr "Soovitused"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2281
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2302
 #, elixir-autogen, elixir-format
 msgid "This message will not appear in the shared feed: only you will see it."
 msgstr "See kiri ei ilmu ühises voos: seda näete ainult teie."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2702
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2703
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2807
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2723
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2724
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2828
 #, elixir-autogen, elixir-format
 msgid "+ More addresses"
 msgstr "+ Veel aadresse"
@@ -1677,37 +1680,37 @@ msgstr "+ Veel aadresse"
 msgid "The form could not be opened. Try again."
 msgstr "Vormi ei õnnestunud avada. Proovi uuesti."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2493
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2514
 #, elixir-autogen, elixir-format
 msgid "Some of the files this letter should carry could not be read, so it is not sent."
 msgstr "Mõnda kirjaga kaasa minevat faili ei õnnestunud lugeda, seega kirja ei saadeta."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2526
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2547
 #, elixir-autogen, elixir-format
 msgid "The letter was sent."
 msgstr "Kiri saadeti ära."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1690
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1705
 #, elixir-autogen, elixir-format
 msgid "The outside mail will not go out: the mail rules refuse it."
 msgstr "Väline kiri ei lähe teele: postireeglid keelavad selle."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:910
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:927
 #, elixir-autogen, elixir-format
 msgid "The sender you chose is no longer available. The letter will go from %{sender}."
 msgstr "Valitud saatja ei ole enam saadaval. Kiri saadetakse saatjalt %{sender}."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1684
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1699
 #, elixir-autogen, elixir-format
 msgid "Outside mail is not set up, so it will not go out."
 msgstr "Välispostitus ei ole seadistatud, seega väline kiri ei lähe teele."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1687
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1702
 #, elixir-autogen, elixir-format
 msgid "The mail rules leave nobody to send the outside mail to, so it will not go out."
 msgstr "Postireeglid ei jäta kedagi, kellele välist kirja saata, seega see ei lähe teele."
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1675
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:1690
 #, elixir-autogen, elixir-format
 msgctxt "compose button after a send"
 msgid "Sent"
@@ -1779,17 +1782,17 @@ msgstr "Loo jagatud postkaste, määra nende aadressid ja saatjad ning lülita r
 msgid "Mail inside this application is turned off. Write to an email address instead."
 msgstr "Rakendusesisene post on välja lülitatud. Kirjuta e-posti aadressile."
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:142
+#: lib/phoenix_kit_inbox/web/settings_live.ex:174
 #, elixir-autogen, elixir-format
 msgid "Mail inside the application"
 msgstr "Rakendusesisene post"
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:156
+#: lib/phoenix_kit_inbox/web/settings_live.ex:188
 #, elixir-autogen, elixir-format
 msgid "Deliver mail between people and to shared mailboxes inside the application. When this is off, a colleague is written to by their email address and “@name” addresses are refused; letters already delivered stay readable."
 msgstr "Toimeta kirjad inimeste vahel ja ühispostkastidesse rakenduse sees. Kui see on väljas, kirjutatakse kolleegile tema e-posti aadressil ja „@nimi“ aadressid lükatakse tagasi; juba kohale jõudnud kirjad jäävad loetavaks."
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:101
+#: lib/phoenix_kit_inbox/web/settings_live.ex:106
 #, elixir-autogen, elixir-format
 msgid "The setting could not be saved. Try again."
 msgstr "Seadistust ei õnnestunud salvestada. Proovi uuesti."
@@ -1799,12 +1802,12 @@ msgstr "Seadistust ei õnnestunud salvestada. Proovi uuesti."
 msgid "Email addresses — comma separated"
 msgstr "E-posti aadressid — komadega eraldatud"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3011
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3040
 #, elixir-autogen, elixir-format
 msgid "Done"
 msgstr "Valmis"
 
-#: lib/phoenix_kit_inbox/web/components/compose_form.ex:2984
+#: lib/phoenix_kit_inbox/web/components/compose_form.ex:3013
 #, elixir-autogen, elixir-format
 msgid "No address"
 msgstr "Aadress puudub"
@@ -1813,3 +1816,18 @@ msgstr "Aadress puudub"
 #, elixir-autogen, elixir-format
 msgid "Not delivered: %{subject}"
 msgstr "Kohale toimetamata: %{subject}"
+
+#: lib/phoenix_kit_inbox.ex:383
+#, elixir-autogen, elixir-format
+msgid "An email you sent to outside addresses was not delivered"
+msgstr "Sinu välisaadressidele saadetud e-kirja ei toimetatud kohale"
+
+#: lib/phoenix_kit_inbox.ex:375
+#, elixir-autogen, elixir-format
+msgid "New messages in your mailboxes"
+msgstr "Uued kirjad sinu postkastides"
+
+#: lib/phoenix_kit_inbox.ex:382
+#, elixir-autogen, elixir-format
+msgid "Undelivered email"
+msgstr "Kohale toimetamata e-kiri"

@@ -361,20 +361,27 @@ defmodule PhoenixKitInbox do
   new messages; "Undelivered email" is separate, so muting new messages does
   not hide a send of their own that failed. The `actions` lists must match
   the action strings `PhoenixKitInbox.Notify` emits.
+
+  Labels and descriptions are msgids of this module's catalogue
+  (`gettext_noop/1`): core shows them in the reader's language through the
+  `gettext_backend` each type names, and without it would look them up in its
+  own catalogue, which does not have them.
   """
   def notification_types do
     [
       %{
         key: "inbox",
-        label: "Inbox",
-        description: "New messages in your mailboxes",
+        label: gettext_noop("Inbox"),
+        description: gettext_noop("New messages in your mailboxes"),
+        gettext_backend: PhoenixKitInbox.Gettext,
         actions: ["inbox.message_received"],
         default: true
       },
       %{
         key: "inbox_undelivered",
-        label: "Undelivered email",
-        description: "An email you sent to outside addresses was not delivered",
+        label: gettext_noop("Undelivered email"),
+        description: gettext_noop("An email you sent to outside addresses was not delivered"),
+        gettext_backend: PhoenixKitInbox.Gettext,
         actions: ["inbox.send_failed"],
         default: true
       }

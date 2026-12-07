@@ -131,6 +131,29 @@ defmodule PhoenixKitInboxTest do
     assert undelivered.actions == ["inbox.send_failed"]
   end
 
+  test "notification types are shown in the reader's language, through this module's catalogue" do
+    alias PhoenixKit.Notifications.Types
+
+    for type <- PhoenixKitInbox.notification_types() do
+      assert type.gettext_backend == PhoenixKitInbox.Gettext
+    end
+
+    [type, undelivered] = PhoenixKitInbox.notification_types()
+
+    Gettext.with_locale(PhoenixKitInbox.Gettext, "ru", fn ->
+      assert Types.translate(undelivered, :label) == "Недоставленные письма"
+
+      assert Types.translate(undelivered, :description) ==
+               "Ваше письмо на внешние адреса не доставлено"
+
+      assert Types.translate(type, :description) == "Новые письма в ваших ящиках"
+    end)
+
+    Gettext.with_locale(PhoenixKitInbox.Gettext, "et", fn ->
+      assert Types.translate(undelivered, :label) == "Kohale toimetamata e-kiri"
+    end)
+  end
+
   test "enabled? degrades to false rather than raising when the DB is unavailable" do
     assert is_boolean(PhoenixKitInbox.enabled?())
   end

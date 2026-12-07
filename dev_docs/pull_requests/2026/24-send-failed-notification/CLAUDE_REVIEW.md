@@ -1,11 +1,10 @@
 # PR #24 — Tell the sender when an external send failed
 
-**Author:** timujinne · **Reviewer:** Claude · **Reviewed:** 2026-12-07 (open, head `1421a64`) · **Verdict:**
-approve after two changes on the branch
+**Author:** timujinne · **Reviewer:** Claude · **Reviewed:** 2026-12-07 (head `1421a64`) · **Verdict:**
+approve; two fixes applied after the merge
 
-The PR is still open and its branch is in the author's fork. I applied none of the findings below: they are for the
-branch. The base differs from `main` only in `mix.lock`. With the diff applied to `main`,
-`external_send_test.exs` and `phoenix_kit_inbox_test.exs` pass: 88 tests, 0 failures, against core 3.11.0.
+The findings were first posted on the PR. The branch did not change, so the PR was merged into `main` as
+`12cf756`, and both findings were fixed in the next commit.
 
 ## Checked and fine
 
@@ -33,7 +32,7 @@ branch. The base differs from `main` only in `mix.lock`. With the diff applied t
 
 ## Findings
 
-### IMPROVEMENT - MEDIUM — The new type's label and description are shown in English to everyone
+### IMPROVEMENT - MEDIUM — The new type's label and description are shown in English to everyone (fixed)
 
 Core shows a type's `:label` and `:description` through `PhoenixKit.Notifications.Types.translate/2`, with
 `Gettext.gettext(type[:gettext_backend] || PhoenixKitWeb.Gettext, text)`. Without `gettext_backend:`, "Undelivered
@@ -42,18 +41,22 @@ not have them. An `et` or `ru` user sees them in English on their notification s
 notification text but not this line. The existing "Inbox" / "New messages in your mailboxes" type has had the same
 gap since before this PR.
 
-Fix on the branch, for both types: add `gettext_backend: PhoenixKitInbox.Gettext` and wrap the label and
-description in `gettext_noop/1`. That puts them in `default.pot` through `mix gettext.extract --merge`, after which
-`et` and `ru` need filling in (`gettext_catalogue_test.exs` enforces this). `gettext_backend:` is in core since 3.0,
-below the 3.5.0 floor.
+Both types now name `gettext_backend: PhoenixKitInbox.Gettext` and wrap their label and description in
+`gettext_noop/1`, as `permission_metadata/0` already did. The three new msgids have `et` and `ru` translations. The
+"Inbox" label reuses the existing msgid, whose translation AGENTS.md says must not change. `gettext_backend:` has
+been in core since 3.0, below the 3.5.0 floor. A test in `phoenix_kit_inbox_test.exs` reads the labels through core's
+`Types.translate/2` in `ru` and `et`.
 
-### IMPROVEMENT - MEDIUM — AGENTS.md is out of date with the change
+### IMPROVEMENT - MEDIUM — AGENTS.md is out of date with the change (fixed)
 
 - "Critical Conventions" says the module key `"inbox"` is the same across `module_key/0`, …, **the notification
   type key** …. There are now two keys: say `inbox` and `inbox_undelivered`.
 - The "Outbound mail" / external recipients paragraph should say that a failed attempt (rows moved to `failed`
   now) logs `inbox.send_failed` for the user who made it, and that an unrecorded outcome tells nobody. A later change
   to `finish/4` or `record_outcome/3` needs to know that their return value now drives a notification.
+
+Both are in AGENTS.md now: the convention line names the two keys and says why the second is not a sub-type, and a
+paragraph after the email nudge gives the notification's contract. The README's feature list mentions it too.
 
 ## Left as is
 
@@ -67,3 +70,7 @@ no new exposure. It needs a supervisor that is down and a host transaction aroun
 ### NITPICK — A send still pending after 15 minutes is never reported
 
 The PR says so and leaves it out on purpose, since it needs a periodic job. I agree.
+
+## Verification
+
+`mix precommit` passed, and the full suite passed: 1,524 tests, 0 failures.

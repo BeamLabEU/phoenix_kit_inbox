@@ -42,6 +42,8 @@ External recipients (`PhoenixKitInbox.External`): rows written `pending` in the 
 
 The **email nudge** in `PhoenixKitInbox.Notify` goes the same way, from the shared identity named by `inbox_nudge_identity_uuid` — never core's default integration; no sender, no nudge. `phoenix_kit_emails` stays a **soft** dependency, **not** in `mix.exs`: `EmailLog` asks it `enabled?/0` through `apply/3` behind `Code.ensure_loaded?/1` + `function_exported?/3` (a literal call is a `--warnings-as-errors` failure). Nudges fire **after** the commit, in a task, and every failure is rescued and logged.
 
+**A failed external send tells the user who made the attempt** (`Notify.send_failed/2`, from `External.finish/4`): an `inbox.send_failed` activity targeted at the scope's user (the sender, or the writer who retried; else `sender_user_uuid`), `actor_uuid: nil` (core notifies nobody of their own action), linking to the message in the sending mailbox (`Paths.message_path/3`; the host's `notification_link` is for readers and is not asked). It fires only when `record_outcome/3` answers `:failed` — rows moved `pending` → `failed` by this attempt; a send that went, rows another attempt already took, and an outcome that could not be written (`:unrecorded`, may have gone out) tell nobody. A change to `finish/4` or `record_outcome/3` keeps that contract. The metadata is the subject and the rendered text only — no address, nothing of the transport's answer. It is logged before the broadcast and rescues and catches everything. A send still `pending` after 15 minutes (`display_status/2` says `:unknown`) is never reported (it would need a periodic job).
+
 ## Database & Migrations
 
 **This module owns its DDL.** That is the point of the module, architecturally. Older PhoenixKit modules put their tables in core's versioned chain (V90+), which meant a module schema change needed a core release. Inbox follows the newer self-contained pattern used by `phoenix_kit_boards`, `phoenix_kit_web_analytics`, `phoenix_kit_legal`, and `phoenix_kit_stats`.
@@ -188,7 +190,7 @@ lib/phoenix_kit_inbox/
 ├── identities.ex                         # sending identities + Reply-To choices
 ├── signatures.ex                         # mailbox signatures
 ├── body.ex                               # Markdown body -> safe HTML, previews
-├── notify.ex                             # activity log + optional email nudge
+├── notify.ex                             # activity log + optional email nudge + the sender's "not delivered"
 ├── outbound.ex, outbound/mailer.ex       # THE way mail leaves: checks, filter, core call
 ├── external.ex                           # external recipients: rows, task, status, retry
 ├── links.ex, link_resolver.ex            # message ↔ host-object links (+ the resolver behaviour)
@@ -213,7 +215,7 @@ lib/phoenix_kit_inbox/
 
 ## Critical Conventions
 
-- **Module key** `"inbox"` — consistent across `module_key/0`, `permission_metadata/0`, tab `:permission`, notification type key, and settings prefix
+- **Module key** `"inbox"` — consistent across `module_key/0`, `permission_metadata/0`, tab `:permission`, the first notification type's key, and settings prefix. The second type, `"inbox_undelivered"` (`inbox.send_failed`), is a type of its own, not a sub-type: core mutes sub-types with their parent, and muting new messages must not hide a failed send. Both name `gettext_backend: PhoenixKitInbox.Gettext` and wrap `label`/`description` in `gettext_noop/1` — without the backend core looks them up in its own catalogue and shows English
 - **Tab IDs** prefixed `:admin_inbox`; the sidebar reads "Mail" › "Inbox" (`:admin_inbox_messages`), "Mailboxes"; the settings tab is `:admin_settings_inbox` (parent `:admin_settings`, permission `inbox.manage_shared`). msgid "Inbox" is shared with the folder and the page title, so its translation stays as it is
 - **URL paths** use hyphens, never underscores
 - **Navigation** always via `PhoenixKitInbox.Paths`, never a relative or hardcoded path. Core follows stored notification links verbatim: build the default with `Paths.message_path/3` and the reader's locale so the host's URL prefix and admin segment are applied. A host's `notification_link` answer is stored as given, without another prefix.
