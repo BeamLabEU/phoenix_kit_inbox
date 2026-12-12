@@ -409,6 +409,7 @@ defmodule PhoenixKitInbox.MailboxesTest do
       assert {:ok, first} = Mailboxes.fetch_mailbox_by_recipient("newcomer2")
       assert {:ok, second} = Mailboxes.fetch_mailbox_by_recipient("newcomer2@example.com")
 
+      assert first.owner_uuid == user.uuid
       assert first.uuid == second.uuid
     end
 

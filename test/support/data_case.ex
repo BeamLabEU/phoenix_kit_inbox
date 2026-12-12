@@ -34,6 +34,7 @@ defmodule PhoenixKitInbox.DataCase do
   end
 
   alias Ecto.Adapters.SQL.Sandbox
+  alias PhoenixKit.Modules.Emails
   alias PhoenixKit.Modules.Storage
   alias PhoenixKit.Users.Auth.Scope
   alias PhoenixKit.Users.Role
@@ -319,7 +320,7 @@ defmodule PhoenixKitInbox.DataCase do
   in the test process as `{:outbound, email, integration_uuid, opts}`.
   """
   def outbound_setup(_context \\ %{}) do
-    keys = [:outbound, :test_outbound, :outbound_filter, :test_emails_enabled]
+    keys = [:outbound, :test_outbound, :outbound_filter]
     saved = Map.new(keys, &{&1, Application.fetch_env(:phoenix_kit_inbox, &1)})
 
     Application.put_env(:phoenix_kit_inbox, :outbound, PhoenixKitInbox.Test.Outbound)
@@ -362,9 +363,11 @@ defmodule PhoenixKitInbox.DataCase do
       else: Application.delete_env(:phoenix_kit_inbox, :outbound_filter)
   end
 
-  @doc "Makes the stand-in `PhoenixKit.Modules.Emails.enabled?/0` answer true."
+  @doc "Enables the real Emails module for this sandbox transaction."
   def emails_module_enabled! do
-    Application.put_env(:phoenix_kit_inbox, :test_emails_enabled, true)
+    ExUnit.Callbacks.on_exit(fn -> PhoenixKit.Cache.invalidate(:settings, "email_enabled") end)
+    {:ok, _} = Emails.enable_system()
+    :ok
   end
 
   @doc """

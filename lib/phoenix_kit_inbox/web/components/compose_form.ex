@@ -80,10 +80,8 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
       Anything else, or leaving it out, is today's layout
     * `fit_height` — `true` puts core's `PkFitHeight` hook on the compact
       menu, so that it is never taller than the room left under its field in
-      the scrolling ancestor (a dialog). Off at first, and a host sets it
-      only when its core carries the hook (it is not in a released core yet;
-      on one without it the browser's console logs an unknown hook at every
-      menu). Governs the menu of `compact` and nothing else
+      the scrolling ancestor (a dialog). Off by default. The hook ships
+      with PhoenixKit's `phoenix_kit.js` and applies only to the compact menu
     * `before_subject` — an optional slot rendered between the recipient
       lines and the subject, outside the form's own `<form>`: a host that
       fills the text from its templates puts the choice of one there
@@ -137,7 +135,9 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
 
   While a letter is on its way the text waits for the answer: it is applied
   when the send failed or was interrupted and dropped when the letter went. A
-  new draft that waits too wins over a `retext`, in either order.
+  new draft that waits too wins over an explicit `retext`, in either order.
+  Rendering the original key again cancels the queued letter, even when
+  the host has changed the original letter's template.
 
   An attribute left out of a later update keeps its value, so a host may
   `send_update/3` the form with only what changed. Inbox's own access events
@@ -416,7 +416,7 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
     case draft_verdict(socket, draft, key) do
       :closed -> assign(socket, list: nil)
       :same -> socket |> forget_pending_draft() |> adopt_key(key) |> refresh_for_scope()
-      :retext -> retext(socket, draft, false)
+      :retext -> socket |> forget_pending_draft() |> retext(draft, false)
       :new -> new_letter(socket, draft, key)
     end
   end
@@ -564,7 +564,7 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   defp suggestion_options(socket),
     do: Map.take(socket.assigns, [:scope, :recipient_sources, :member_suggestions, :compact])
 
-  # A parent that is back to the draft the form has has taken back what it
+  # A parent that returns to the current letter has taken back what it
   # offered during the send (a waiting draft, or a keyed retext from its
   # `draft` attribute — not an explicit `send_update(retext: ...)`, whose
   # parent still renders the old `draft`).
@@ -633,9 +633,7 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
       else: assign_new(socket, :all_lines, fn -> false end)
   end
 
-  # `fit_height={true}`: the menu of the compact layout carries core's
-  # `PkFitHeight` hook. Off at first: a core that does not ship the hook logs
-  # an unknown hook for it.
+  # `fit_height={true}` enables core's `PkFitHeight` hook on the compact menu.
   defp assign_fit_height(socket, assigns) do
     if Map.has_key?(assigns, :fit_height),
       do: assign(socket, :fit_height, assigns.fit_height == true),
@@ -671,7 +669,9 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   # A draft the form has not seen: everything it starts from is read again.
   defp open_draft(socket, %ComposeDraft{} = draft) do
     internal? = PhoenixKitInbox.internal_enabled?()
-    {to, seq} = chips(draft.to, "to", 1, internal?)
+    # A delayed click from the previous draft must never name an item in this one.
+    file_start = socket.assigns[:file_seq] || 1
+    {to, seq} = chips(draft.to, "to", socket.assigns[:chip_seq] || 1, internal?)
     {cc, seq} = chips(draft.cc, "cc", seq, internal?)
     {bcc, seq} = chips(draft.bcc, "bcc", seq, internal?)
     recipients = %{to: to, cc: cc, bcc: bcc}
@@ -692,12 +692,12 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
       chip_seq: seq,
       inputs: %{to: "", cc: "", bcc: ""},
       list: nil,
-      list_seq: 0,
+      list_seq: socket.assigns[:list_seq] || 0,
       recipient_error: nil,
-      host_files: host_files(draft.attachments),
+      host_files: host_files(draft.attachments, file_start),
       bad_host_files: bad_host_files(draft.attachments),
       picked: [],
-      file_seq: length(List.wrap(draft.attachments)) + 1,
+      file_seq: file_start + length(List.wrap(draft.attachments)),
       files_error: nil,
       idempotency_key: UUIDv7.generate(),
       sending: false,
@@ -1714,13 +1714,13 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   # The host's files, each under a key of its place in the draft's list. Bytes
   # the host gave no id get theirs now, from that place ("data-<index>", as the
   # pipeline names them), so that taking another one off does not move it.
-  defp host_files(list) when is_list(list) do
-    for {%{} = item, n} <- Enum.with_index(list, 1),
+  defp host_files(list, start) when is_list(list) do
+    for {%{} = item, index} <- Enum.with_index(list),
         not is_struct(item),
-        do: %{key: "h-#{n}", item: with_stable_id(item, n - 1)}
+        do: %{key: "h-#{start + index}", item: with_stable_id(item, index)}
   end
 
-  defp host_files(_), do: []
+  defp host_files(_, _start), do: []
 
   # How many entries of the draft's list are no file (not a plain map). They
   # are not shown and not sent; the form says so and does not send, because a

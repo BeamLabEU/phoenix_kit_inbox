@@ -12,33 +12,6 @@
 # The test endpoint runs with `server: false` (no port opened); LiveView
 # tests drive it via `Phoenix.LiveViewTest.live/2` only.
 
-# Elixir 1.19's `mix test` no longer auto-loads modules from the
-# `:elixirc_paths` test directories at test-helper time — only files
-# matching `:test_load_filters` get loaded by the test runner. Our
-# support modules are compiled but not loaded, so explicit
-# `Code.require_file/2` calls are needed before this file references
-# them.
-support_dir = Path.expand("support", __DIR__)
-
-[
-  "test_repo.ex",
-  "test_layouts.ex",
-  "hooks.ex",
-  "component_host_live.ex",
-  "inbox_routes.ex",
-  "test_router.ex",
-  "test_endpoint.ex",
-  "test_migration.ex",
-  "activity_log_assertions.ex",
-  "outbound_stub.ex",
-  "outbound_filters.ex",
-  "fake_emails_module.ex",
-  "link_resolvers.ex",
-  "data_case.ex",
-  "live_case.ex"
-]
-|> Enum.each(&Code.require_file(&1, support_dir))
-
 # Check if the test database exists
 db_name =
   Application.get_env(:phoenix_kit_inbox, PhoenixKitInbox.Test.Repo)[:database] ||

@@ -890,6 +890,9 @@ defmodule PhoenixKitInbox.Web.ComposeFormCompactTest do
 
   describe "with :all lines" do
     test "what was typed in Cc and Bcc and not added goes with the send", %{conn: conn} = ctx do
+      {:ok, mailbox} = Mailboxes.ensure_user_mailbox(ctx.alice)
+      :ok = PhoenixKitInbox.External.subscribe(mailbox.uuid)
+
       for compact <- [true, false] do
         view =
           mount_form(
@@ -918,7 +921,8 @@ defmodule PhoenixKitInbox.Web.ComposeFormCompactTest do
         assert_receive {:around, _, given}, 2000
         assert Enum.any?(given.cc, &(&1[:address] == "cc-typed@example.com"))
         assert Enum.any?(given.bcc, &(&1[:address] == "bcc-typed@example.com"))
-        assert_receive {:inbox_compose, "demo", {:sent, %Message{}}}, 3000
+        assert_receive {:inbox_compose, "demo", {:sent, %Message{} = message}}, 3000
+        await_external(message.uuid)
       end
     end
   end

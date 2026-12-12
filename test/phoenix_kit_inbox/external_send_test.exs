@@ -8,6 +8,7 @@ defmodule PhoenixKitInbox.ExternalSendTest do
   use PhoenixKitInbox.DataCase, async: false
 
   alias PhoenixKit.Integrations
+  alias PhoenixKit.Modules.Emails
   alias PhoenixKit.Utils.RecipientLocale
   alias PhoenixKitInbox.Body
   alias PhoenixKitInbox.External
@@ -446,7 +447,7 @@ defmodule PhoenixKitInbox.ExternalSendTest do
     end
 
     test "a retry by another writer that fails tells that writer", ctx do
-      carol = user_fixture()
+      carol = user_fixture(%{custom_fields: %{"preferred_locale" => "et"}})
       grant_fixture(ctx.desk, carol, "write")
       outbound_result({:error, :smtp_down})
       {:ok, message} = desk_send(ctx, ctx.scope)
@@ -457,8 +458,14 @@ defmodule PhoenixKitInbox.ExternalSendTest do
 
       await_external(message.uuid)
 
-      assert message.uuid |> send_failed() |> Enum.map(& &1.target_uuid) ==
-               [ctx.alice.uuid, carol.uuid]
+      assert [first, retry] = send_failed(message.uuid)
+      assert first.target_uuid == ctx.alice.uuid
+      assert first.metadata["notification_text"] == "Not delivered: Offer"
+      assert retry.target_uuid == carol.uuid
+      assert retry.metadata["notification_text"] == "Kohale toimetamata: Offer"
+
+      assert retry.metadata["notification_link"] ==
+               Paths.message_path(ctx.desk.uuid, message.uuid, locale: "et")
     end
 
     test "a retry checks inbox.send_external again", ctx do
@@ -1182,7 +1189,7 @@ defmodule PhoenixKitInbox.ExternalSendTest do
     end
 
     test "needs phoenix_kit_emails", ctx do
-      Application.put_env(:phoenix_kit_inbox, :test_emails_enabled, false)
+      {:ok, _} = Emails.disable_system()
 
       refute Messages.retry_available?(ctx.message)
 

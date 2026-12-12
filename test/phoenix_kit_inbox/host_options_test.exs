@@ -81,7 +81,7 @@ defmodule PhoenixKitInbox.HostOptionsTest do
     )
   end
 
-  defp send_external(ctx, extra \\ %{}, opts \\ []) do
+  defp send_external(ctx, extra, opts \\ []) do
     ctx.alice_scope
     |> Messages.send_message(ctx.alice_mb, external_attrs(ctx, extra), opts)
     |> tap(fn

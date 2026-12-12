@@ -384,7 +384,7 @@ The optional `footer_start` slot puts a control of the host's at the start of th
 
 `compact={true}` (optional) lays the form out in rows of a label and a field: one field per recipient line, with a «+» at its end that opens a menu to tick people in (tabs by the sources' groups, a search field, each person with the address the letter would go to and the source's `:note`; it stays open until «Done», Escape (inside a dialog the same Escape also reaches the dialog) or a press outside, and a person is in one line at a time). The suggestions that come up while typing close the same way. The «from … to …» line under the files is left out; what the rows do not say stays as one line, shown only when there is something to say: outside mail not set up or refused by the mail rules, where the rules send it, and the sender it goes out as. Without `fit_height` the menu is no taller than half the screen.
 
-`fit_height={true}` (optional, default off) puts core's `PkFitHeight` hook on the compact menu so it is never taller than the room left in its scrolling ancestor. Set it only when your core ships that hook: it is not in a released core yet, and on one without it the browser console logs an unknown hook at every menu.
+`fit_height={true}` (optional, default off) puts core's `PkFitHeight` hook on the compact menu so it fits the space left in its scrolling container. The hook ships with PhoenixKit's `phoenix_kit.js`. Load that script in the layout that hosts the form.
 
 The optional `:note` of a suggestion (`RecipientSource`) is a word or two said beside the name; it is trimmed, cut to 40 characters, and left out when blank. The compact menu shows it as a neutral badge.
 
@@ -513,8 +513,8 @@ Implemented via `pk_dep/3` in `mix.exs` — never hand-edit a `phoenix_kit*` dep
 ## Testing
 
 ```bash
-mix test.setup   # createdb; the test helper runs core's migrations + ours on every boot
-mix test
+mix test.setup   # Create the test database. The test helper runs migrations.
+mix test --warnings-as-errors
 ```
 
 Integration tests auto-exclude via the `:integration` tag when PostgreSQL isn't reachable; unit tests still run. The suite applies this module's migrations through `PhoenixKitInbox.Test.Migration` — the same coordinator a real host runs — so it can't pass against a schema that differs from what installs get.

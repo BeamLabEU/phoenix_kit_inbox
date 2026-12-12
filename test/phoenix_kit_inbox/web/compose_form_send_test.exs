@@ -1052,6 +1052,8 @@ defmodule PhoenixKitInbox.Web.ComposeFormSendTest do
 
   describe "files the host attached as bytes" do
     test "keep their ids when another one is taken off", %{conn: conn} = ctx do
+      mode(:error)
+
       attachments = [
         %{binary: "aaa", filename: "a.txt"},
         %{binary: "bbb", filename: "b.txt"},
@@ -1070,6 +1072,8 @@ defmodule PhoenixKitInbox.Web.ComposeFormSendTest do
 
       assert [%{filename: "b.txt", id: "data-1"}, %{filename: "c.txt", id: "data-2"}] =
                given.attachments
+
+      eventually(fn -> has_element?(view, "[role=alert]") end)
     end
   end
 
@@ -1256,6 +1260,8 @@ defmodule PhoenixKitInbox.Web.ComposeFormSendTest do
     end
 
     test "a pick refused by a full line does not stop the letter", %{conn: conn} = ctx do
+      {:ok, mailbox} = Mailboxes.ensure_user_mailbox(ctx.alice)
+      :ok = PhoenixKitInbox.External.subscribe(mailbox.uuid)
       full = for n <- 1..19, do: %{address: "c#{n}@example.com", route: :email}
       to = [%{address: "@#{ctx.bob.username}", route: :internal} | full]
       view = with_spy(ctx, conn, %{ctx.spy_draft | to: to})
@@ -1266,7 +1272,8 @@ defmodule PhoenixKitInbox.Web.ComposeFormSendTest do
 
       submit(view)
 
-      assert_receive {:inbox_compose, "demo", {:sent, %Message{}}}, 2000
+      assert_receive {:inbox_compose, "demo", {:sent, %Message{} = message}}, 2000
+      await_external(message.uuid)
     end
 
     test "a send the same key answered with an earlier letter remembers nothing",

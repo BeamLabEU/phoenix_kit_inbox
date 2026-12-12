@@ -303,12 +303,17 @@ defmodule PhoenixKitInbox.PreviewRoutesTest do
 
       assert [%{route: :email}] = Messages.resolve_recipient_routes(scope, ["client@example.com"])
 
-      assert {:ok, %Message{external_status: :pending}} =
+      :ok = PhoenixKitInbox.External.subscribe(alice_mb.uuid)
+
+      assert {:ok, %Message{external_status: :pending} = message} =
                Messages.send_message(scope, alice_mb, %{
                  "to" => "client@example.com",
                  "subject" => "Out",
                  "identity_uuid" => common.uuid
                })
+
+      await_external(message.uuid)
+      assert_received {:outbound, %{to: [{_, "client@example.com"}]}, _, _}
     end
   end
 end

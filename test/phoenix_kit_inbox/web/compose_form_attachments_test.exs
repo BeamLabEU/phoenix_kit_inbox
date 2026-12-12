@@ -116,6 +116,18 @@ defmodule PhoenixKitInbox.Web.ComposeFormAttachmentsTest do
   end
 
   describe "the host's attachments" do
+    test "a delayed removal cannot drop an attachment from the next draft", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft(attachments: [host_file(1)]))
+
+      [key] =
+        nodes(view, "button[phx-click=remove_attachment]") |> LazyHTML.attribute("phx-value-key")
+
+      send(view.pid, {:test_assigns, %{draft: draft(attachments: [host_file(2)])}})
+
+      forge(view, "remove_attachment", %{"key" => key})
+      assert has_element?(view, "#compose-demo-attachments", "offer-2.pdf")
+    end
+
     test "host attachment can be removed", %{conn: conn} = ctx do
       view = mount_form(ctx, conn, draft())
       assert files(view) == 2

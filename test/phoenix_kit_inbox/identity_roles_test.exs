@@ -69,7 +69,7 @@ defmodule PhoenixKitInbox.IdentityRolesTest do
   # Runs synchronously in the querying process, between deleting and
   # inserting roles. The competing editor uses a separate DB connection.
   def pause_role_replacement(_event, _measurements, metadata, parent) do
-    if Process.get(:inbox_pause_roles) and
+    if Process.get(:inbox_pause_roles, false) and
          String.starts_with?(metadata.query, "DELETE FROM \"phoenix_kit_inbox_identity_roles\"") do
       send(parent, {:roles_deleted, self()})
 

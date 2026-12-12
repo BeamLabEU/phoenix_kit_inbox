@@ -364,14 +364,6 @@ defmodule PhoenixKitInbox.Web.ScopeRefreshTest do
       Map.merge(ctx, %{view: view, task: task, other: other})
     end
 
-    defp type(view, params) do
-      view
-      |> element("#compose-form")
-      |> render_change(
-        Map.merge(%{"to" => "", "cc" => "", "bcc" => "", "subject" => "", "body" => ""}, params)
-      )
-    end
-
     defp finish(ctx) do
       send(ctx.task, :go)
       render_async(ctx.view)

@@ -18,8 +18,13 @@ defmodule PhoenixKitInboxTest do
     assert PhoenixKitInbox.module_name() == "Inbox"
   end
 
-  test "version matches mix.exs" do
-    assert PhoenixKitInbox.version() == "0.8.0"
+  test "the module, Hex package and latest changelog entry agree on the version" do
+    version = PhoenixKitInbox.version()
+    assert version == "0.8.0"
+    assert version == Mix.Project.config()[:version]
+
+    assert [_, ^version] =
+             Regex.run(~r/^## (\S+) - \d{4}-\d{2}-\d{2}$/m, File.read!("CHANGELOG.md"))
   end
 
   test "permission_metadata key matches module_key (validated by core at startup)" do

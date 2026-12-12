@@ -29,6 +29,11 @@ defmodule PhoenixKitInbox.MixProject do
     ]
   end
 
+  # Both aliases need the repo and database configuration from the test environment.
+  def cli do
+    [preferred_envs: ["test.setup": :test, "test.reset": :test]]
+  end
+
   def application do
     [
       extra_applications: [:logger, :gettext, :phoenix_kit]
@@ -94,14 +99,8 @@ defmodule PhoenixKitInbox.MixProject do
       # Ecto for the module-owned schemas and migrations.
       {:ecto_sql, "~> 3.10"},
 
-      # NOTE: phoenix_kit_emails is a SOFT dependency — it is deliberately NOT
-      # listed here. `PhoenixKitInbox.Notify` guards every call with
-      # `Code.ensure_loaded?/1`, so hosts that also run phoenix_kit_emails get
-      # outbound email notifications for free and hosts that don't are
-      # unaffected. Adding a hard dep here would couple the two release cycles.
-
-      # Test-only: the email log's table belongs to Emails' chain, which the
-      # test helper runs (PHOENIX_KIT_EMAILS_PATH points at a checkout).
+      # Only tests require Emails for the log migrations and retry checks.
+      # PhoenixKitInbox.EmailLog checks for the optional module at runtime.
       pk_dep(:phoenix_kit_emails, "~> 0.7", only: :test),
 
       # Optional: add ex_doc for generating documentation

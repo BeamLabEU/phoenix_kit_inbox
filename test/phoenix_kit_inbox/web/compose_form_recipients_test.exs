@@ -155,6 +155,19 @@ defmodule PhoenixKitInbox.Web.ComposeFormRecipientsTest do
       |> LazyHTML.attribute("phx-value-id")
 
   describe "chips" do
+    test "a delayed removal cannot remove a recipient from the next draft", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+
+      [key] =
+        nodes(view, "#compose-demo-to button[phx-click=remove]")
+        |> LazyHTML.attribute("phx-value-key")
+
+      send(view.pid, {:test_assigns, %{draft: draft(to: [@anna])}})
+
+      forge(view, "remove", %{"key" => key})
+      assert has_element?(view, "#compose-demo-to li[data-route]", "Anna Client")
+    end
+
     test "an account chip shows the address the pipeline will actually use",
          %{conn: conn} = ctx do
       recipient = %{
@@ -451,6 +464,24 @@ defmodule PhoenixKitInbox.Web.ComposeFormRecipientsTest do
   end
 
   describe "suggestions" do
+    test "a delayed pick from the previous draft cannot add a different recipient",
+         %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      [old_id] = suggestion_ids(view, "to")
+
+      other = %{@anna | label: "Anne", address: "anne@client.test"}
+      send(view.pid, {:test_assigns, %{draft: draft(context: %{clients: [other]})}})
+      type_into(view, "to", "ann")
+      [current_id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => old_id})
+      assert count(view, "#compose-demo-to li[data-route]") == 1
+
+      forge(view, "pick", %{"id" => current_id})
+      assert has_element?(view, "#compose-demo-to li[data-route]", "Anne")
+    end
+
     test "losing access while changing member_suggestions does not query the host sources",
          %{conn: conn} = ctx do
       form_draft = draft(context: %{clients: [@anna], observer: self()})

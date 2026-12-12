@@ -72,6 +72,14 @@ PhoenixKit 3.12.0 is the minimum core. PR #24 and its review fixes.
 - **A parent that returned to the draft the form already holds during a send**
   left the retext it had offered by `letter_key` queued, so the form was
   retexted once the send ended.
+- Returning to the original `letter_key` with a different template during a
+  send now cancels the queued letter. The form stays on the sent message
+  after success and applies the new template if the send fails.
+- The embedded compose form now ignores delayed clicks from a previous
+  draft that could add the wrong recipient or remove a recipient or file
+  from the new draft.
+- `mix test.setup` and `mix test.reset` now select the test environment
+  automatically so Mix can load the test repository.
 
 ## 0.7.1 - 2026-11-29
 

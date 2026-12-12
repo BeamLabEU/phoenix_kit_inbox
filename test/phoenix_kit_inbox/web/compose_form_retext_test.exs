@@ -649,6 +649,32 @@ defmodule PhoenixKitInbox.Web.ComposeFormRetextTest do
       assert subject(view) == ["typed"]
     end
 
+    test "returning to the original key with a different template cancels the queued letter",
+         %{conn: conn} = ctx do
+      mode(:hold)
+
+      for result <- [:go, :stop] do
+        view = mount_host(ctx, conn, three_drafts(), %{"letter_key" => "original"})
+        write_text(view)
+        submit(view)
+        assert_receive {:around, task, _}, 2000
+
+        host(view, "assign", "d2", "other")
+        host(view, "assign", "d1", "original")
+        send(task, result)
+
+        case result do
+          :go ->
+            assert_receive {:inbox_compose, "demo", {:sent, %Message{subject: "typed"}}}, 3000
+            assert sent?(view)
+            assert subject(view) == ["typed"]
+
+          :stop ->
+            eventually(fn -> subject(view) == ["S1"] end)
+        end
+      end
+    end
+
     test "an explicit retext survives a parent rerender during the send", %{conn: conn} = ctx do
       mode(:hold)
       view = mount_host(ctx, conn, three_drafts())
