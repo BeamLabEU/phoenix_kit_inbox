@@ -244,7 +244,7 @@ renders no inline `<script>` or `<style>`.
 ```bash
 mix deps.get
 mix test                    # integration tests auto-exclude without PostgreSQL
-mix test.setup              # createdb (run once)
+mix test.setup              # createdb (run once; the alias selects the test env itself)
 mix format
 mix credo --strict
 mix dialyzer

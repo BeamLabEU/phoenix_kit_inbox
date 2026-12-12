@@ -23,8 +23,10 @@ defmodule PhoenixKitInboxTest do
     assert version == "0.8.0"
     assert version == Mix.Project.config()[:version]
 
+    changelog = File.read!(Path.expand("../CHANGELOG.md", __DIR__))
+
     assert [_, ^version] =
-             Regex.run(~r/^## (\S+) - \d{4}-\d{2}-\d{2}$/m, File.read!("CHANGELOG.md"))
+             Regex.run(~r/^## (\S+) - \d{4}-\d{2}-\d{2}$/m, changelog)
   end
 
   test "permission_metadata key matches module_key (validated by core at startup)" do
@@ -175,8 +177,8 @@ defmodule PhoenixKitInboxTest do
       [%Tab{metadata: %{search: groups}}] = PhoenixKitInbox.settings_tabs()
 
       page =
-        File.read!("lib/phoenix_kit_inbox/web/settings_live.ex") <>
-          File.read!("lib/phoenix_kit_inbox/web/identity_editor.ex")
+        File.read!(Path.expand("../lib/phoenix_kit_inbox/web/settings_live.ex", __DIR__)) <>
+          File.read!(Path.expand("../lib/phoenix_kit_inbox/web/identity_editor.ex", __DIR__))
 
       labels = Enum.flat_map(groups, fn group -> [group.label | Map.get(group, :items, [])] end)
       assert length(labels) == 6
