@@ -34,6 +34,10 @@ defmodule PhoenixKitInbox.Web.SettingsLive do
     socket =
       socket
       |> assign(:page_title, gettext("Mail"))
+      # The header's section crumb: core's ▾ beside it jumps to the other
+      # settings sections.
+      |> assign(:page_section, gettext("Settings"))
+      |> assign(:page_section_path, Paths.settings_section())
       |> ScopeRefresh.assign_scope()
       |> assign_gates()
       |> assign(:internal_enabled, PhoenixKitInbox.internal_enabled?())

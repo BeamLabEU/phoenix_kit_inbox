@@ -54,6 +54,13 @@ defmodule PhoenixKitInbox.Web.SettingsLiveTest do
 
   defp as(conn, user, permissions), do: put_test_scope(conn, scope_for(user, permissions))
 
+  test "the header's section crumb leads to core's Settings overview", ctx do
+    {:ok, view, _html} = live(as(ctx.conn, ctx.admin, @manage), @path)
+
+    assert view |> element("#test-page-section") |> render() =~ "Settings"
+    assert has_element?(view, "#test-page-section[href$='/admin/settings']")
+  end
+
   describe "without inbox.manage_shared" do
     test "shows no switch, and a forged toggle changes nothing", ctx do
       {:ok, view, _html} = live(as(ctx.conn, ctx.alice, ["inbox"]), @path)
@@ -438,13 +445,15 @@ defmodule PhoenixKitInbox.Web.SettingsLiveTest do
       assert mailbox_uuid == ctx.desk.uuid
     end
 
-    test "deleting asks first", ctx do
+    test "deleting asks first, in core's dialog with the verb on its red button", ctx do
       identity = common!(ctx, %{})
       {:ok, view, _html} = live(as(ctx.conn, ctx.admin, @manage), @path)
 
       assert has_element?(
                view,
-               "#identity-#{identity.uuid} button[phx-click='ident_delete'][data-confirm]"
+               "#identity-#{identity.uuid} button[phx-click='ident_delete']" <>
+                 "[data-confirm='Delete this sender?'][data-pk-confirm-label='Delete']" <>
+                 "[data-pk-confirm-danger]"
              )
     end
 

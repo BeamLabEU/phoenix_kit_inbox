@@ -45,10 +45,12 @@ Neighbouring modules, so you pick the right one:
 ```elixir
 def deps do
   [
-    {:phoenix_kit_inbox, "~> 0.2"}
+    {:phoenix_kit_inbox, "~> 0.8"}
   ]
 end
 ```
+
+Requires PhoenixKit **3.12.0 or later** (`>= 3.12.0 and < 4.0.0`).
 
 ```bash
 mix deps.get
@@ -287,7 +289,7 @@ Every file becomes a **snapshot** in the module's Storage library (slug `phoenix
 
 "Attach existing file" is core's media picker, limited to the user's own Media files (`UserMediaSelectorModal`); a system role (Owner, Admin) browses the whole library. Each pick is still checked, and a refused file is named only when the user may read it. A file uploaded *inside* the picker lands in Media first (as the picker does everywhere) and is snapshotted at send.
 
-**Requires** a PhoenixKit core with hidden system libraries (core #949) and `Storage.store_file_in_buckets/7` `dedup: false` — all in core 3.5.0, the minimum `mix.exs` requires (`>= 3.5.0 and < 4.0.0`). That core also has `Storage.link_copy/3`, so snapshots share objects instead of copying (for uploads and host bytes it looks for a donor by checksum in Media, which has no index on `file_checksum`: the cost grows with Media), and managed libraries, so the library is shown in Media (below).
+**Requires** a PhoenixKit core with hidden system libraries (core #949) and `Storage.store_file_in_buckets/7` `dedup: false` — in core since 3.5.0; `mix.exs` requires 3.12.0 (`>= 3.12.0 and < 4.0.0`). Core also has `Storage.link_copy/3`, so snapshots share objects instead of copying (for uploads and host bytes it looks for a donor by checksum in Media, which has no index on `file_checksum`: the cost grows with Media), and managed libraries, so the library is shown in Media (below).
 
 Downloads go through the module's own route, `GET /admin/inbox/files/:attachment_uuid` (`route_module/0`), behind core's admin pipeline: the sender and anyone holding a non-deleted copy of the message get the file as a download, everyone else a 404.
 
@@ -492,7 +494,7 @@ All navigation goes through `PhoenixKitInbox.Paths`, never a hardcoded string �
 | `/admin/inbox?folder=sent&message=<uuid>` | same LiveView, patched |
 | `/admin/inbox/compose` | `Web.ComposeLive` (also `?reply_to=`, `?forward=`, `?draft=`) |
 | `/admin/inbox/mailboxes` | `Web.MailboxesLive` — shared mailboxes, grants (colleagues picked by name) and each active mailbox's signatures (its admins with `inbox.manage_shared`) |
-| `/admin/settings/inbox` | `Web.SettingsLive` — "Mail" in core's Settings section (`settings_tabs/0`): shared senders with their roles (add, edit, check, delete), for `inbox.manage_shared` |
+| `/admin/settings/inbox` | `Web.SettingsLive` — "Mail" in core's Settings section (`settings_tabs/0`): the internal-mail switch and shared senders with their roles (add, edit, check, delete), for `inbox.manage_shared`. Core's Settings overview (`/admin/settings`) lists it and its search finds it by what it changes ("shared mail", "smtp", "who may send from it") |
 | `/dashboard/inbox-settings` | `Web.MySettingsLive` — the user's signatures, default Reply-To, personal senders, a link to "Shared mail" for `inbox.manage_shared`; a route core generates from `user_dashboard_tabs/0`, reached from the avatar menu ("Mail settings", next to "Mail" → `/admin/inbox`) |
 | `/admin/inbox/files/<attachment uuid>` | `Web.AttachmentController` — an attachment download (no locale segment) |
 

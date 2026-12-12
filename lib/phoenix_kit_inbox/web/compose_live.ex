@@ -1018,7 +1018,10 @@ defmodule PhoenixKitInbox.Web.ComposeLive do
 
   defp compose_form(assigns) do
     ~H"""
-    <div class="card bg-base-100 shadow max-w-4xl">
+    <%!-- data-pk-unsent-guard (core's phoenix_kit.js): what is typed here
+         while the connection is down asks before the page is left. The form
+         has an id and a phx-change, so LiveView sends it again on reconnect. --%>
+    <div class="card bg-base-100 shadow max-w-4xl" data-pk-unsent-guard>
       <div class="card-body gap-4">
         <.form
           for={@form}
@@ -1130,7 +1133,7 @@ defmodule PhoenixKitInbox.Web.ComposeLive do
               type="button"
               class="btn btn-ghost btn-sm text-error"
               phx-click="discard"
-              data-confirm={gettext("Discard this draft?")}
+              {confirm_attrs(gettext("Discard this draft?"), label: gettext("Discard draft"), danger: true)}
               disabled={@saving}
             >
               <.icon name="hero-trash" class="w-4 h-4" />

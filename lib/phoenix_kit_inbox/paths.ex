@@ -87,6 +87,13 @@ defmodule PhoenixKitInbox.Paths do
   def settings, do: Routes.path("/admin/settings/inbox")
 
   @doc """
+  Core's Settings section, the overview every settings page hangs under:
+  where the section crumb in the header of the mail settings page leads.
+  """
+  @spec settings_section() :: String.t()
+  def settings_section, do: Routes.path("/admin/settings")
+
+  @doc """
   The user's own mail settings — a user-menu page (`user_dashboard_tabs/0`),
   outside the admin area: signatures, default Reply-To, personal senders.
   """

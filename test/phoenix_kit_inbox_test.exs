@@ -19,7 +19,7 @@ defmodule PhoenixKitInboxTest do
   end
 
   test "version matches mix.exs" do
-    assert PhoenixKitInbox.version() == "0.7.1"
+    assert PhoenixKitInbox.version() == "0.8.0"
   end
 
   test "permission_metadata key matches module_key (validated by core at startup)" do
@@ -118,6 +118,68 @@ defmodule PhoenixKitInboxTest do
 
     test "Paths.settings/0 points at the Settings section" do
       assert PhoenixKitInbox.Paths.settings() =~ "/admin/settings/inbox"
+      assert PhoenixKitInbox.Paths.settings() =~ PhoenixKitInbox.Paths.settings_section()
+    end
+
+    # Core's Settings overview (`/admin/settings`) reads the tab's `metadata`.
+    # The tab is gated by a sub-permission, which is no module's key, so the
+    # overview finds no description for it anywhere else.
+    test "core's Settings overview describes the page and finds it by what it changes" do
+      alias PhoenixKitWeb.Live.Settings.Sections
+
+      sections = fn ->
+        Sections.from_tabs(PhoenixKitInbox.settings_tabs(),
+          module_tab_ids: [:admin_settings_inbox],
+          module_descriptions: %{}
+        )
+      end
+
+      assert [%{id: :admin_settings_inbox, module?: true} = section] = sections.()
+      assert section.description == "Mail inside the application and the shared senders"
+
+      assert [
+               %{msgid: "Mail inside the application", items: []},
+               %{msgid: "Shared mail", items: [_ | _] = items}
+             ] = section.groups
+
+      assert "Who may send from it" in Enum.map(items, & &1.msgid)
+
+      # By a technical word nobody translates, by a setting, by the page.
+      assert [%{kind: :group, label: "Shared mail"} | _] = Sections.search(sections.(), "smtp")
+
+      assert [%{kind: :item, label: "Name shown to recipients"} | _] =
+               Sections.search(sections.(), "name shown")
+
+      assert [%{kind: :section, label: "Mail"} | _] = Sections.search(sections.(), "mail")
+
+      Gettext.with_locale(PhoenixKitInbox.Gettext, "ru", fn ->
+        assert [%{description: "Почта внутри приложения и общие отправители"} = section] =
+                 sections.()
+
+        assert [%{label: "Почта внутри приложения"}, %{label: "Общая почта"}] = section.groups
+
+        # In the reader's language, and by the English name on a Russian site.
+        assert [%{label: "Общая почта"} | _] = Sections.search(sections.(), "общая")
+        assert [%{label: "Общая почта"} | _] = Sections.search(sections.(), "shared mail")
+      end)
+    end
+
+    # A label the page no longer shows would send a search to a setting that
+    # is not there, and would be missing from the catalogues.
+    test "every label of the overview's metadata is a string the settings page shows" do
+      [%Tab{metadata: %{search: groups}}] = PhoenixKitInbox.settings_tabs()
+
+      page =
+        File.read!("lib/phoenix_kit_inbox/web/settings_live.ex") <>
+          File.read!("lib/phoenix_kit_inbox/web/identity_editor.ex")
+
+      labels = Enum.flat_map(groups, fn group -> [group.label | Map.get(group, :items, [])] end)
+      assert length(labels) == 6
+
+      for label <- labels do
+        assert page =~ ~s|gettext("#{label}")|,
+               "the settings page does not show #{inspect(label)} (settings_tabs/0 metadata)"
+      end
     end
   end
 

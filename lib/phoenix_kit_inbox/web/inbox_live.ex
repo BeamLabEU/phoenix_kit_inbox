@@ -1171,7 +1171,10 @@ defmodule PhoenixKitInbox.Web.InboxLive do
         class="btn btn-error btn-sm"
         phx-click="delete_forever"
         phx-value-uuid={@message.uuid}
-        data-confirm={gettext("Delete this message from your mailbox permanently?")}
+        {confirm_attrs(gettext("Delete this message from your mailbox permanently?"),
+          label: gettext("Delete forever"),
+          danger: true
+        )}
       >
         <.icon name="hero-trash" class="w-4 h-4" />
         {gettext("Delete forever")}

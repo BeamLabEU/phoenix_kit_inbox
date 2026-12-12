@@ -149,7 +149,7 @@ defmodule PhoenixKitInbox.Web.SignatureEditor do
               class="btn btn-ghost btn-xs text-error"
               phx-click="sig_delete"
               phx-value-uuid={signature.uuid}
-              data-confirm={gettext("Delete this signature?")}
+              {confirm_attrs(gettext("Delete this signature?"), label: gettext("Delete"), danger: true)}
             >
               <.icon name="hero-trash" class="w-4 h-4" /> {gettext("Delete")}
             </button>

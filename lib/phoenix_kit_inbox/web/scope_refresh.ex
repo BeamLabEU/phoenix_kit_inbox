@@ -10,7 +10,7 @@ defmodule PhoenixKitInbox.Web.ScopeRefresh do
   `assign_scope/1` and recomputes every gate and everything it derived from
   them — the same code its `mount/3` runs. An admin page that lost its
   permission is moved away by core after that; this only keeps the state
-  correct meanwhile. On an older core the callback is never called.
+  correct meanwhile.
 
   Mailbox grants and senders are Inbox's own rows, which core knows nothing
   about: a page subscribes to the `PhoenixKitInbox.AccessEvents` it needs

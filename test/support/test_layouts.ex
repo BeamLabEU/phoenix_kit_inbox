@@ -6,7 +6,9 @@ defmodule PhoenixKitInbox.Test.Layouts do
 
   `app/1` renders flashes (info / error / warning) with stable IDs so
   flash assertions in tests can match on `flash-info` / `flash-error`
-  / `flash-warning` after `render_click` / `render_submit` calls.
+  / `flash-warning` after `render_click` / `render_submit` calls, and the
+  section crumb a page sets for core's header (`page_section` /
+  `page_section_path`) as `#test-page-section`.
   """
 
   use Phoenix.Component
@@ -44,6 +46,9 @@ defmodule PhoenixKitInbox.Test.Layouts do
         {msg}
       </div>
     </div>
+    <a :if={assigns[:page_section]} id="test-page-section" href={assigns[:page_section_path]}>
+      {assigns[:page_section]}
+    </a>
     {@inner_content}
     """
   end

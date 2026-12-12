@@ -16,18 +16,18 @@ msgstr ""
 msgid "%{filename} is larger than the upload limit."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/notify.ex:443
+#: lib/phoenix_kit_inbox/notify.ex:436
 #, elixir-autogen, elixir-format
 msgid "%{sender} sent you a message."
 msgstr ""
 
-#: lib/phoenix_kit_inbox.ex:570
+#: lib/phoenix_kit_inbox.ex:602
 #: lib/phoenix_kit_inbox/attachments/folders.ex:671
-#: lib/phoenix_kit_inbox/notify.ex:163
-#: lib/phoenix_kit_inbox/notify.ex:164
-#: lib/phoenix_kit_inbox/notify.ex:315
-#: lib/phoenix_kit_inbox/notify.ex:316
-#: lib/phoenix_kit_inbox/notify.ex:438
+#: lib/phoenix_kit_inbox/notify.ex:161
+#: lib/phoenix_kit_inbox/notify.ex:162
+#: lib/phoenix_kit_inbox/notify.ex:308
+#: lib/phoenix_kit_inbox/notify.ex:309
+#: lib/phoenix_kit_inbox/notify.ex:431
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:693
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:722
 #: lib/phoenix_kit_inbox/web/components/mail_tree.ex:97
@@ -37,7 +37,7 @@ msgstr ""
 msgid "(no subject)"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1285
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1288
 #, elixir-autogen, elixir-format
 msgid "@username, email or shared mailbox — comma separated"
 msgstr ""
@@ -119,7 +119,8 @@ msgid "An attachment could not be stored. Try again."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:1144
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1197
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1200
+#: lib/phoenix_kit_inbox/web/mailboxes_live.ex:453
 #: lib/phoenix_kit_inbox/web/mailboxes_live.ex:455
 #, elixir-autogen, elixir-format
 msgid "Archive"
@@ -130,7 +131,7 @@ msgstr ""
 msgid "Archive this mailbox?"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1251
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1254
 #, elixir-autogen, elixir-format
 msgid "Attach existing file"
 msgstr ""
@@ -163,7 +164,7 @@ msgstr ""
 #: lib/phoenix_kit_inbox/errors.ex:316
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2380
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2871
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1069
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1072
 #, elixir-autogen, elixir-format
 msgid "Bcc"
 msgstr ""
@@ -174,7 +175,7 @@ msgid "Broken"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2580
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1125
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1128
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:356
 #: lib/phoenix_kit_inbox/web/signature_editor.ex:179
 #, elixir-autogen, elixir-format
@@ -182,7 +183,7 @@ msgid "Cancel"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2491
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1227
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1230
 #, elixir-autogen, elixir-format
 msgid "Cancel upload"
 msgstr ""
@@ -190,7 +191,7 @@ msgstr ""
 #: lib/phoenix_kit_inbox/errors.ex:315
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2370
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2870
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1063
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1066
 #, elixir-autogen, elixir-format
 msgid "Cc"
 msgstr ""
@@ -237,13 +238,16 @@ msgstr ""
 msgid "Default"
 msgstr ""
 
+#: lib/phoenix_kit_inbox/web/identity_editor.ex:269
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:271
+#: lib/phoenix_kit_inbox/web/signature_editor.ex:152
 #: lib/phoenix_kit_inbox/web/signature_editor.ex:154
 #, elixir-autogen, elixir-format
 msgid "Delete"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1177
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1175
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1180
 #, elixir-autogen, elixir-format
 msgid "Delete forever"
 msgstr ""
@@ -268,12 +272,13 @@ msgstr ""
 msgid "Derived from the name when left blank"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1137
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1136
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1140
 #, elixir-autogen, elixir-format
 msgid "Discard draft"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1133
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1136
 #, elixir-autogen, elixir-format
 msgid "Discard this draft?"
 msgstr ""
@@ -300,7 +305,7 @@ msgid "Draft saved."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/attachments/folders.ex:670
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1194
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1197
 #, elixir-autogen, elixir-format
 msgid "Drafts"
 msgstr ""
@@ -324,7 +329,7 @@ msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2255
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2266
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1031
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1034
 #, elixir-autogen, elixir-format
 msgid "From"
 msgstr ""
@@ -335,15 +340,15 @@ msgid "Grant access"
 msgstr ""
 
 #: lib/phoenix_kit_inbox.ex:199
-#: lib/phoenix_kit_inbox.ex:374
+#: lib/phoenix_kit_inbox.ex:406
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:831
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:80
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1191
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1194
 #, elixir-autogen, elixir-format
 msgid "Inbox"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1278
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1281
 #, elixir-autogen, elixir-format
 msgid "Inside the application only"
 msgstr ""
@@ -354,27 +359,28 @@ msgid "Its mail connection is missing, disconnected or no longer usable. Fix it,
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:3214
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1289
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1292
 #, elixir-autogen, elixir-format
 msgid "Larger than the upload limit."
 msgstr ""
 
 #: lib/phoenix_kit_inbox.ex:145
 #: lib/phoenix_kit_inbox.ex:184
-#: lib/phoenix_kit_inbox.ex:244
-#: lib/phoenix_kit_inbox.ex:276
+#: lib/phoenix_kit_inbox.ex:256
+#: lib/phoenix_kit_inbox.ex:308
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:138
 #: lib/phoenix_kit_inbox/web/settings_live.ex:36
 #, elixir-autogen, elixir-format
 msgid "Mail"
 msgstr ""
 
+#: lib/phoenix_kit_inbox.ex:280
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:309
 #, elixir-autogen, elixir-format
 msgid "Mail connection (its login is the From address)"
 msgstr ""
 
-#: lib/phoenix_kit_inbox.ex:288
+#: lib/phoenix_kit_inbox.ex:320
 #: lib/phoenix_kit_inbox/web/my_settings_live.ex:42
 #, elixir-autogen, elixir-format
 msgid "Mail settings"
@@ -417,14 +423,14 @@ msgstr ""
 msgid "Mark unread"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1101
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1104
 #, elixir-autogen, elixir-format
 msgid "Markdown: **bold**, _italic_, [link](https://…), - lists."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2442
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2443
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1099
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1102
 #, elixir-autogen, elixir-format
 msgid "Message"
 msgstr ""
@@ -462,11 +468,13 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+#: lib/phoenix_kit_inbox.ex:278
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:297
 #, elixir-autogen, elixir-format
 msgid "Name shown to recipients"
 msgstr ""
 
+#: lib/phoenix_kit_inbox.ex:279
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:305
 #, elixir-autogen, elixir-format
 msgid "Put the sender's own name into the From name"
@@ -478,7 +486,7 @@ msgstr ""
 msgid "New message"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/notify.ex:455
+#: lib/phoenix_kit_inbox/notify.ex:448
 #, elixir-autogen, elixir-format
 msgid "New message: %{subject}"
 msgstr ""
@@ -488,7 +496,7 @@ msgstr ""
 msgid "New shared mailbox"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1269
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1272
 #, elixir-autogen, elixir-format
 msgid "No Reply-To — replies go to this mailbox"
 msgstr ""
@@ -509,7 +517,7 @@ msgid "No shared mailboxes yet."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2399
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1110
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1113
 #, elixir-autogen, elixir-format
 msgid "No signature"
 msgstr ""
@@ -574,7 +582,7 @@ msgstr ""
 msgid "Read"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/notify.ex:445
+#: lib/phoenix_kit_inbox/notify.ex:438
 #, elixir-autogen, elixir-format
 msgid "Read it: %{url}"
 msgstr ""
@@ -589,8 +597,8 @@ msgstr ""
 msgid "Refresh"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1200
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1201
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1203
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1204
 #, elixir-autogen, elixir-format
 msgid "Remove attachment"
 msgstr ""
@@ -602,7 +610,7 @@ msgstr ""
 msgid "Reply"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1082
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1085
 #: lib/phoenix_kit_inbox/web/my_settings_live.ex:218
 #, elixir-autogen, elixir-format
 msgid "Reply-To"
@@ -630,7 +638,7 @@ msgstr ""
 msgid "Save"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1149
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1152
 #, elixir-autogen, elixir-format
 msgid "Save draft"
 msgstr ""
@@ -646,12 +654,12 @@ msgid "Select any message in the list to view it here."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:1691
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1160
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1163
 #, elixir-autogen, elixir-format
 msgid "Send"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1043
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1046
 #, elixir-autogen, elixir-format
 msgid "Send as"
 msgstr ""
@@ -686,7 +694,7 @@ msgstr ""
 msgid "Sending to addresses outside this application is turned off."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1193
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1196
 #, elixir-autogen, elixir-format
 msgid "Sent"
 msgstr ""
@@ -708,7 +716,7 @@ msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2360
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2397
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1105
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1108
 #, elixir-autogen, elixir-format
 msgid "Signature"
 msgstr ""
@@ -740,7 +748,7 @@ msgid "Slug"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:1155
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1195
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1198
 #, elixir-autogen, elixir-format
 msgid "Spam"
 msgstr ""
@@ -752,12 +760,12 @@ msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2422
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2428
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1098
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1101
 #, elixir-autogen, elixir-format
 msgid "Subject"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/notify.ex:444
+#: lib/phoenix_kit_inbox/notify.ex:437
 #, elixir-autogen, elixir-format
 msgid "Subject: %{subject}"
 msgstr ""
@@ -849,7 +857,7 @@ msgid "The signature in the message was edited, so it was left as it is."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:3217
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1292
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1295
 #, elixir-autogen, elixir-format
 msgid "The upload failed."
 msgstr ""
@@ -880,7 +888,7 @@ msgid "These options need the sender's scope."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:3216
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1291
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1294
 #, elixir-autogen, elixir-format
 msgid "This file type is not accepted."
 msgstr ""
@@ -903,19 +911,19 @@ msgstr ""
 #: lib/phoenix_kit_inbox/errors.ex:314
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2327
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2869
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1056
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1059
 #, elixir-autogen, elixir-format
 msgid "To"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:3215
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1290
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1293
 #, elixir-autogen, elixir-format
 msgid "Too many files."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:1166
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1196
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1199
 #, elixir-autogen, elixir-format
 msgid "Trash"
 msgstr ""
@@ -931,7 +939,7 @@ msgid "Unseen only"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:2535
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1239
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1242
 #, elixir-autogen, elixir-format
 msgid "Upload files"
 msgstr ""
@@ -990,7 +998,7 @@ msgstr ""
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:644
 #: lib/phoenix_kit_inbox/web/mailboxes_live.ex:306
 #: lib/phoenix_kit_inbox/web/my_settings_live.ex:179
-#: lib/phoenix_kit_inbox/web/settings_live.ex:161
+#: lib/phoenix_kit_inbox/web/settings_live.ex:165
 #, elixir-autogen, elixir-format
 msgid "You don't have permission to use Inbox."
 msgstr ""
@@ -1000,7 +1008,7 @@ msgstr ""
 msgid "Your access"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:169
+#: lib/phoenix_kit_inbox/web/settings_live.ex:173
 #, elixir-autogen, elixir-format
 msgid "Your mail settings"
 msgstr ""
@@ -1036,73 +1044,73 @@ msgstr ""
 msgid "unknown — check the email log"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1222
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1225
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Apr"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1226
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1229
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Aug"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1230
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1233
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Dec"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1220
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1223
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Feb"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1219
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1222
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Jan"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1225
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1228
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Jul"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1224
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1227
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Jun"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1221
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1224
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Mar"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1223
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1226
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "May"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1229
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1232
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Nov"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1228
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1231
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Oct"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1227
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1230
 #, elixir-autogen, elixir-format
 msgctxt "month, abbreviated"
 msgid "Sep"
@@ -1145,7 +1153,7 @@ msgstr ""
 msgid "Edit draft"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:200
+#: lib/phoenix_kit_inbox/web/settings_live.ex:204
 #, elixir-autogen, elixir-format
 msgid "A system mail connection people send from their personal mailbox, as “their name | the mail's name”. Each one is open to the roles ticked; the Owner always."
 msgstr ""
@@ -1210,12 +1218,13 @@ msgstr ""
 msgid "Sending also needs the “Send to external addresses” permission. Nobody can read this mail here."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:198
+#: lib/phoenix_kit_inbox.ex:275
+#: lib/phoenix_kit_inbox/web/settings_live.ex:202
 #, elixir-autogen, elixir-format
 msgid "Shared mail"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:167
+#: lib/phoenix_kit_inbox/web/settings_live.ex:171
 #, elixir-autogen, elixir-format
 msgid "Shared mail is managed by holders of “Manage shared mailboxes”."
 msgstr ""
@@ -1235,6 +1244,7 @@ msgstr ""
 msgid "Used through the shared mailbox “%{name}” by everyone who writes to it."
 msgstr ""
 
+#: lib/phoenix_kit_inbox.ex:281
 #: lib/phoenix_kit_inbox/web/identity_editor.ex:323
 #, elixir-autogen, elixir-format
 msgid "Who may send from it"
@@ -1271,19 +1281,19 @@ msgid "You no longer have access to “%{name}”."
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/mail_explorer.ex:808
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1192
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1195
 #: lib/phoenix_kit_inbox/web/inbox_live.ex:994
 #, elixir-autogen, elixir-format
 msgid "Attachment not available"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1145
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1148
 #, elixir-autogen, elixir-format
 msgid "Saving…"
 msgstr ""
 
 #: lib/phoenix_kit_inbox/web/components/compose_form.ex:1689
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1156
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1159
 #, elixir-autogen, elixir-format
 msgid "Sending…"
 msgstr ""
@@ -1721,7 +1731,7 @@ msgstr ""
 msgid "%{name} (shared mailbox)"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/inbox_live.ex:1192
+#: lib/phoenix_kit_inbox/web/inbox_live.ex:1195
 #, elixir-autogen, elixir-format
 msgid "Outbox"
 msgstr ""
@@ -1782,22 +1792,23 @@ msgstr ""
 msgid "Mail inside this application is turned off. Write to an email address instead."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:174
+#: lib/phoenix_kit_inbox.ex:271
+#: lib/phoenix_kit_inbox/web/settings_live.ex:178
 #, elixir-autogen, elixir-format
 msgid "Mail inside the application"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:188
+#: lib/phoenix_kit_inbox/web/settings_live.ex:192
 #, elixir-autogen, elixir-format
 msgid "Deliver mail between people and to shared mailboxes inside the application. When this is off, a colleague is written to by their email address and “@name” addresses are refused; letters already delivered stay readable."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/settings_live.ex:106
+#: lib/phoenix_kit_inbox/web/settings_live.ex:110
 #, elixir-autogen, elixir-format
 msgid "The setting could not be saved. Try again."
 msgstr ""
 
-#: lib/phoenix_kit_inbox/web/compose_live.ex:1286
+#: lib/phoenix_kit_inbox/web/compose_live.ex:1289
 #, elixir-autogen, elixir-format
 msgid "Email addresses — comma separated"
 msgstr ""
@@ -1812,22 +1823,32 @@ msgstr ""
 msgid "No address"
 msgstr ""
 
-#: lib/phoenix_kit_inbox/notify.ex:168
+#: lib/phoenix_kit_inbox/notify.ex:166
 #, elixir-autogen, elixir-format
 msgid "Not delivered: %{subject}"
 msgstr ""
 
-#: lib/phoenix_kit_inbox.ex:383
+#: lib/phoenix_kit_inbox.ex:415
 #, elixir-autogen, elixir-format
 msgid "An email you sent to outside addresses was not delivered"
 msgstr ""
 
-#: lib/phoenix_kit_inbox.ex:375
+#: lib/phoenix_kit_inbox.ex:407
 #, elixir-autogen, elixir-format
 msgid "New messages in your mailboxes"
 msgstr ""
 
-#: lib/phoenix_kit_inbox.ex:382
+#: lib/phoenix_kit_inbox.ex:414
 #, elixir-autogen, elixir-format
 msgid "Undelivered email"
+msgstr ""
+
+#: lib/phoenix_kit_inbox.ex:267
+#, elixir-autogen, elixir-format
+msgid "Mail inside the application and the shared senders"
+msgstr ""
+
+#: lib/phoenix_kit_inbox/web/settings_live.ex:39
+#, elixir-autogen, elixir-format
+msgid "Settings"
 msgstr ""

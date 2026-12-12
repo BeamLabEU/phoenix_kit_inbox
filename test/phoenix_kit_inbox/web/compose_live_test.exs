@@ -28,6 +28,15 @@ defmodule PhoenixKitInbox.Web.ComposeLiveTest do
     assert html =~ "Send"
   end
 
+  # Core's unsent-work guard (phoenix_kit.js) watches what is typed inside
+  # the element that carries the attribute, and LiveView sends a form again
+  # after a reconnect only when it has an id and a phx-change.
+  test "the form sits inside core's unsent-work guard and can be recovered", %{conn: conn} do
+    {:ok, view, _html} = live(conn, "/en/admin/inbox/compose")
+
+    assert has_element?(view, "[data-pk-unsent-guard] form#compose-form[phx-change]")
+  end
+
   describe "the To placeholder" do
     setup :internal_mail_setup
 
@@ -106,6 +115,13 @@ defmodule PhoenixKitInbox.Web.ComposeLiveTest do
     assert [%{message: draft}] = Messages.list_folder(ctx.alice_mb.uuid, "drafts")
     assert draft.subject == "Later"
     assert draft.status == "draft"
+
+    # The saved draft can be discarded, after core's dialog asked.
+    assert has_element?(
+             view,
+             "button[phx-click='discard'][data-confirm]" <>
+               "[data-pk-confirm-label='Discard draft'][data-pk-confirm-danger]"
+           )
   end
 
   test "a saved draft reopens with its recipients", ctx do

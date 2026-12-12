@@ -112,7 +112,7 @@ defmodule PhoenixKitInbox do
 
   @impl PhoenixKit.Module
   @doc "Version string. Shown on the admin Modules page."
-  def version, do: "0.7.1"
+  def version, do: "0.8.0"
 
   @impl PhoenixKit.Module
   @doc """
@@ -237,6 +237,18 @@ defmodule PhoenixKitInbox do
   end
 
   @impl PhoenixKit.Module
+  @doc """
+  The module's page in core's Settings section ("Mail",
+  `/admin/settings/inbox`): the internal-mail switch and the shared senders.
+
+  The tab's `metadata` is what core's Settings overview (`/admin/settings`)
+  shows and searches: the sentence under the section's name, and the groups
+  and settings of the page. Every label is a msgid the page itself shows, so
+  it is in the catalogues already; `keywords` are matched, never shown, and
+  not translated. The tab is gated by `inbox.manage_shared`, which is no
+  module's key, so without the `description` here the overview would show
+  the section with no sentence at all.
+  """
   def settings_tabs do
     [
       Tab.new!(
@@ -250,7 +262,27 @@ defmodule PhoenixKitInbox do
         parent: :admin_settings,
         permission: "inbox.manage_shared",
         match: :exact,
-        live_view: {PhoenixKitInbox.Web.SettingsLive, :index}
+        live_view: {PhoenixKitInbox.Web.SettingsLive, :index},
+        metadata: %{
+          description: gettext_noop("Mail inside the application and the shared senders"),
+          keywords: "inbox email e-mail mailbox",
+          search: [
+            %{
+              label: gettext_noop("Mail inside the application"),
+              keywords: "internal mail switch"
+            },
+            %{
+              label: gettext_noop("Shared mail"),
+              keywords: "sender from smtp identity connection",
+              items: [
+                gettext_noop("Name shown to recipients"),
+                gettext_noop("Put the sender's own name into the From name"),
+                gettext_noop("Mail connection (its login is the From address)"),
+                gettext_noop("Who may send from it")
+              ]
+            }
+          ]
+        }
       )
     ]
   end

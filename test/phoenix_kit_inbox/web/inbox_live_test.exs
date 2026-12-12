@@ -190,6 +190,31 @@ defmodule PhoenixKitInbox.Web.InboxLiveTest do
     assert length(Messages.list_folder(alice_mb.uuid, "trash")) == 1
   end
 
+  test "deleting for good asks first, in core's dialog with the verb on its red button",
+       %{conn: conn, alice: alice, bob: bob} do
+    {:ok, bob_mb} = Mailboxes.ensure_user_mailbox(bob)
+    {:ok, alice_mb} = Mailboxes.ensure_user_mailbox(alice)
+
+    {:ok, message} =
+      Messages.send_message(bob_mb, bob.uuid, %{"to" => alice.email, "subject" => "Junk"})
+
+    {:ok, _} =
+      Messages.move_to_folder(
+        fake_scope(user_uuid: alice.uuid, email: alice.email),
+        alice_mb,
+        message.uuid,
+        "trash"
+      )
+
+    {:ok, view, _html} = live(conn, "/en/admin/inbox?folder=trash&message=#{message.uuid}")
+
+    assert has_element?(
+             view,
+             "button[phx-click='delete_forever'][data-confirm]" <>
+               "[data-pk-confirm-label='Delete forever'][data-pk-confirm-danger]"
+           )
+  end
+
   test "search filters the list", %{conn: conn, alice: alice, bob: bob} do
     {:ok, bob_mb} = Mailboxes.ensure_user_mailbox(bob)
 

@@ -5,6 +5,74 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.8.0 - 2026-12-12
+
+PhoenixKit 3.12.0 is the minimum core. PR #24 and its review fixes.
+
+### Upgrade notes
+
+- **Core pin raised: `>= 3.12.0 and < 4.0.0`** (was `>= 3.5.0`). A host on an
+  older core updates both together: `mix deps.update phoenix_kit phoenix_kit_inbox`,
+  then `mix phoenix_kit.update` for core's own migrations (V239 in 3.12.0).
+- No migration of this module (still V07).
+- **A second notification type, "Undelivered email"** (`inbox_undelivered`),
+  on by default: people can mute it on their notification settings without
+  muting new messages.
+
+### Added
+
+- **The sender is told when an email to outside addresses was not delivered**
+  (PR #24). A failed external send showed only on the Inbox pages (the Outbox
+  badge, the letter's "not delivered" state); a sender who had left them
+  learned nothing. The send now logs an `inbox.send_failed` activity for the
+  person who made the attempt (the sender, or the writer who pressed "Retry"),
+  which core turns into their notification, in-app and on the channels they
+  chose. It leads to the message in the sending mailbox, where the reason and
+  "Retry" are. Only when this attempt wrote the rows as failed: a send that
+  went, rows another attempt took, and an outcome that could not be recorded
+  (it may have gone out) tell nobody. The notification carries the subject
+  only: no address, nothing of the mail server's answer. Not covered: a send
+  still pending after 15 minutes.
+- **The Mail settings page is on core's Settings overview with a sentence, and
+  the overview's search finds it by what it changes** ("shared mail", "smtp",
+  "who may send from it"; core 3.11). The tab is gated by `inbox.manage_shared`,
+  a sub-permission, so the overview had no description for it. The page's
+  header shows the Settings section, with core's ▾ to the other sections.
+- **Typing a letter while the connection is down asks before the page is
+  left** (the compose page; core 3.12's unsent-work guard). When the
+  connection is back LiveView sends the form again and the question goes.
+- `PhoenixKitInbox.Paths.settings_section/0`.
+
+### Changed
+
+- **Confirmations open core's dialog with the action on its button** (core
+  3.12's `confirm_attrs/2`): "Delete forever", "Delete", "Discard draft",
+  "Archive" instead of a generic "Confirm", and a red button for what cannot
+  be undone (a message deleted for good, a sender, a signature, a draft).
+- Dependencies updated in `mix.lock` (development and tests only; a host
+  resolves its own): the suite runs against core 3.12.0.
+- Documentation and messages no longer describe cores older than the floor:
+  the "older core" notes on the scope refresh and the Content-Security-Policy
+  helper are gone, and the log line of a core without hidden libraries names
+  3.5.0.
+
+### Fixed
+
+- **The "Inbox" notification type was shown in English to every reader.** It
+  and the new "Undelivered email" name this module's catalogue, so core's
+  notification settings show them in Estonian and Russian too.
+- **An open recipient menu of the compact compose form lost its search and tab
+  on a refresh.** A scope refresh, an access change or new recipient sources
+  asked the menu again with an empty search, so it listed everyone under a
+  field that still showed the typed text. It is now asked again with its own
+  search and tab.
+- **Switching the compose form out of the compact layout kept the menu's
+  search** as a filter on the default picker, which has no search field to
+  show or clear it.
+- **A parent that returned to the draft the form already holds during a send**
+  left the retext it had offered by `letter_key` queued, so the form was
+  retexted once the send ended.
+
 ## 0.7.1 - 2026-11-29
 
 The module works under a nonce-based Content-Security-Policy

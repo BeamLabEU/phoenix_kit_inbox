@@ -450,7 +450,7 @@ defmodule PhoenixKitInbox.Web.MailboxesLive do
                       class="btn btn-ghost btn-xs text-error"
                       phx-click="archive"
                       phx-value-uuid={mailbox.uuid}
-                      data-confirm={gettext("Archive this mailbox?")}
+                      {confirm_attrs(gettext("Archive this mailbox?"), label: gettext("Archive"))}
                     >
                       {gettext("Archive")}
                     </button>

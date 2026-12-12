@@ -123,26 +123,24 @@ defmodule PhoenixKitInbox.Notify do
   end
 
   defp log_send_failed(message, target_uuid) do
-    if Code.ensure_loaded?(PhoenixKit.Activity) do
-      locale = user_locale(target_uuid)
+    locale = user_locale(target_uuid)
 
-      PhoenixKit.Activity.log(%{
-        action: "inbox.send_failed",
-        module: "inbox",
-        mode: "auto",
-        actor_uuid: nil,
-        resource_type: "inbox_message",
-        resource_uuid: message.uuid,
-        target_uuid: target_uuid,
-        metadata: %{
-          "subject" => message.subject,
-          "notification_text" => send_failed_text(message, locale),
-          "notification_icon" => "hero-exclamation-triangle",
-          "notification_link" =>
-            Paths.message_path(message.sender_mailbox_uuid, message.uuid, locale: locale)
-        }
-      })
-    end
+    PhoenixKit.Activity.log(%{
+      action: "inbox.send_failed",
+      module: "inbox",
+      mode: "auto",
+      actor_uuid: nil,
+      resource_type: "inbox_message",
+      resource_uuid: message.uuid,
+      target_uuid: target_uuid,
+      metadata: %{
+        "subject" => message.subject,
+        "notification_text" => send_failed_text(message, locale),
+        "notification_icon" => "hero-exclamation-triangle",
+        "notification_link" =>
+          Paths.message_path(message.sender_mailbox_uuid, message.uuid, locale: locale)
+      }
+    })
   rescue
     e ->
       Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
@@ -174,23 +172,21 @@ defmodule PhoenixKitInbox.Notify do
   # in the module's own tables, see `Messages.send_message/4`). No target, so
   # it notifies nobody.
   defp log_sent(message, internal, counts) do
-    if Code.ensure_loaded?(PhoenixKit.Activity) do
-      PhoenixKit.Activity.log(%{
-        action: "inbox.message_sent",
-        module: "inbox",
-        mode: "auto",
-        actor_uuid: message.sender_user_uuid,
-        resource_type: "inbox_message",
-        resource_uuid: message.uuid,
-        target_uuid: nil,
-        permanent: true,
-        metadata: %{
-          "internal_recipients" => internal,
-          "external_recipients" => Map.get(counts, :external, 0),
-          "attachments" => Map.get(counts, :attachments, 0)
-        }
-      })
-    end
+    PhoenixKit.Activity.log(%{
+      action: "inbox.message_sent",
+      module: "inbox",
+      mode: "auto",
+      actor_uuid: message.sender_user_uuid,
+      resource_type: "inbox_message",
+      resource_uuid: message.uuid,
+      target_uuid: nil,
+      permanent: true,
+      metadata: %{
+        "internal_recipients" => internal,
+        "external_recipients" => Map.get(counts, :external, 0),
+        "attachments" => Map.get(counts, :attachments, 0)
+      }
+    })
   rescue
     e ->
       Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
@@ -228,25 +224,22 @@ defmodule PhoenixKitInbox.Notify do
   # table. You log an activity with a `target_uuid`, and core turns it into that
   # user's notification (when target_uuid != actor_uuid).
   defp log_activity(message, sender, recipient_mailbox, target_uuid, locale) do
-    if Code.ensure_loaded?(PhoenixKit.Activity) do
-      PhoenixKit.Activity.log(%{
-        action: "inbox.message_received",
-        module: "inbox",
-        mode: "auto",
-        actor_uuid: message.sender_user_uuid,
-        resource_type: "inbox_message",
-        resource_uuid: message.uuid,
-        target_uuid: target_uuid,
-        metadata: %{
-          "subject" => message.subject,
-          "sender_mailbox" => sender.name,
-          "notification_text" => notification_text(message, sender, locale),
-          "notification_icon" => "hero-envelope",
-          "notification_link" =>
-            notification_link(message, recipient_mailbox, target_uuid, locale)
-        }
-      })
-    end
+    PhoenixKit.Activity.log(%{
+      action: "inbox.message_received",
+      module: "inbox",
+      mode: "auto",
+      actor_uuid: message.sender_user_uuid,
+      resource_type: "inbox_message",
+      resource_uuid: message.uuid,
+      target_uuid: target_uuid,
+      metadata: %{
+        "subject" => message.subject,
+        "sender_mailbox" => sender.name,
+        "notification_text" => notification_text(message, sender, locale),
+        "notification_icon" => "hero-envelope",
+        "notification_link" => notification_link(message, recipient_mailbox, target_uuid, locale)
+      }
+    })
   rescue
     e ->
       Logger.warning("[Inbox] activity logging failed: #{Exception.message(e)}")
