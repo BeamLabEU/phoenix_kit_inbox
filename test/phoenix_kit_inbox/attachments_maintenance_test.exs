@@ -141,7 +141,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
     library.key_prefix <> "/"
   end
 
-  defp read_manifest(path), do: path |> File.read!() |> Jason.decode!()
+  defp read_manifest(path), do: path |> File.read!() |> JSON.decode!()
 
   defp sha256(content), do: :sha256 |> :crypto.hash(content) |> Base.encode16(case: :lower)
 
@@ -303,7 +303,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
 
   defp rewrite_manifest(path, fun) do
     manifest = read_manifest(path)
-    File.write!(path, Jason.encode!(%{manifest | "entries" => fun.(manifest["entries"])}))
+    File.write!(path, JSON.encode!(%{manifest | "entries" => fun.(manifest["entries"])}))
   end
 
   defp quiet_shell do
@@ -362,7 +362,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
 
       File.write!(
         ctx.manifest,
-        Jason.encode!(%{"library_uuid" => UUIDv7.generate(), "entries" => []})
+        JSON.encode!(%{"library_uuid" => UUIDv7.generate(), "entries" => []})
       )
 
       assert {:error, :manifest_other_library} =
@@ -496,7 +496,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
       %{messages: [{_, s1}, _]} = group_fixture(ctx)
       assert {:ok, _} = Maintenance.relink(apply: true, manifest: ctx.manifest)
       manifest = read_manifest(ctx.manifest)
-      File.write!(ctx.manifest, Jason.encode!(%{manifest | "version" => 2}))
+      File.write!(ctx.manifest, JSON.encode!(%{manifest | "version" => 2}))
 
       assert {:error, :manifest_version} = Maintenance.purge_old(ctx.manifest)
       assert {:error, :manifest_version} = Maintenance.relink(apply: true, manifest: ctx.manifest)
@@ -649,7 +649,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
       manifest = read_manifest(ctx.manifest)
       [first | rest] = manifest["entries"]
       forged = [%{first | "old_keys" => [stray | first["old_keys"]]} | rest]
-      File.write!(ctx.manifest, Jason.encode!(%{manifest | "entries" => forged}))
+      File.write!(ctx.manifest, JSON.encode!(%{manifest | "entries" => forged}))
 
       assert {:ok, report} = Maintenance.purge_old(ctx.manifest)
 
@@ -661,7 +661,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
     test "an entry that did not verify is left alone", ctx do
       manifest = read_manifest(ctx.manifest)
       entries = Enum.map(manifest["entries"], &Map.put(&1, "verified", false))
-      File.write!(ctx.manifest, Jason.encode!(%{manifest | "entries" => entries}))
+      File.write!(ctx.manifest, JSON.encode!(%{manifest | "entries" => entries}))
 
       assert {:ok, report} = Maintenance.purge_old(ctx.manifest)
 
@@ -712,7 +712,7 @@ defmodule PhoenixKitInbox.AttachmentsMaintenanceTest do
 
     test "a manifest of another library is refused", ctx do
       manifest = read_manifest(ctx.manifest)
-      File.write!(ctx.manifest, Jason.encode!(%{manifest | "library_uuid" => UUIDv7.generate()}))
+      File.write!(ctx.manifest, JSON.encode!(%{manifest | "library_uuid" => UUIDv7.generate()}))
 
       assert {:error, :manifest_other_library} = Maintenance.purge_old(ctx.manifest)
       assert Enum.all?(ctx.old_keys, &stored?/1)

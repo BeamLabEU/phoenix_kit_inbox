@@ -64,6 +64,7 @@ defmodule PhoenixKitInbox.Attachments.Maintenance do
   alias PhoenixKit.Modules.Storage.FileInstance
   alias PhoenixKit.Modules.Storage.Libraries
   alias PhoenixKit.Modules.Storage.Manager
+  alias PhoenixKit.Utils.Json
   alias PhoenixKitInbox.Attachments
   alias PhoenixKitInbox.Attachments.Folders
   alias PhoenixKitInbox.Schemas.Attachment
@@ -624,7 +625,7 @@ defmodule PhoenixKitInbox.Attachments.Maintenance do
   # is unverified.
   defp read_manifest(path, library_uuid) do
     with {:ok, text} <- File.read(path),
-         {:ok, doc} <- Jason.decode(text),
+         {:ok, doc} <- JSON.decode(text),
          {:ok, entries} <- manifest_entries(doc),
          :ok <- same_library(doc, library_uuid),
          :ok <- same_version(doc) do
@@ -682,19 +683,16 @@ defmodule PhoenixKitInbox.Attachments.Maintenance do
   # Atomic: the manifest is whole before and after, never half written.
   defp write_manifest(path, entries, library_uuid, prefix) do
     json =
-      Jason.encode!(
-        %{
-          "version" => @manifest_version,
-          "library_uuid" => library_uuid,
-          "key_prefix" => prefix,
-          "entries" =>
-            entries
-            |> Map.values()
-            |> Enum.sort_by(& &1.uuid)
-            |> Enum.map(&Map.new(&1, fn {k, v} -> {Atom.to_string(k), v} end))
-        },
-        pretty: true
-      )
+      Json.encode_pretty!(%{
+        "version" => @manifest_version,
+        "library_uuid" => library_uuid,
+        "key_prefix" => prefix,
+        "entries" =>
+          entries
+          |> Map.values()
+          |> Enum.sort_by(& &1.uuid)
+          |> Enum.map(&Map.new(&1, fn {k, v} -> {Atom.to_string(k), v} end))
+      })
 
     temporary = "#{path}.#{System.unique_integer([:positive])}.tmp"
 

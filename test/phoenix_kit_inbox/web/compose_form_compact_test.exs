@@ -471,7 +471,7 @@ defmodule PhoenixKitInbox.Web.ComposeFormCompactTest do
       # sent and applied, and the close that follows it is the last word. A
       # timer that fired after the close would open the list again.
       [ops] = attr(view, "#compose-demo-to [phx-window-keydown]", "phx-window-keydown")
-      [blur, push, focus] = Jason.decode!(ops)
+      [blur, push, focus] = JSON.decode!(ops)
 
       assert blur == ["dispatch", %{"event" => "blur", "to" => "#compose-demo-to-input"}]
       assert ["push", %{"event" => "close_picker"}] = push

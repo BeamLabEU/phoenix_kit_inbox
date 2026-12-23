@@ -54,7 +54,7 @@ defmodule PhoenixKitInbox.RelinkAttachmentsTaskTest do
       assert :ok = Task.run(["--apply", "--manifest", manifest])
 
       assert output(:info) =~ "Phase 1 (applied)"
-      assert %{"entries" => []} = manifest |> File.read!() |> Jason.decode!()
+      assert %{"entries" => []} = manifest |> File.read!() |> JSON.decode!()
     end
 
     test "--purge-old reads the manifest and says what it did", %{manifest: manifest} do

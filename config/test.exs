@@ -30,6 +30,6 @@ config :phoenix_kit_inbox, PhoenixKitInbox.Test.Endpoint,
   pubsub_server: :phoenix_kit_internal_pubsub,
   render_errors: [formats: [html: PhoenixKitInbox.Test.Layouts]]
 
-config :phoenix, :json_library, Jason
+config :phoenix, :json_library, JSON
 
 config :logger, level: :warning
