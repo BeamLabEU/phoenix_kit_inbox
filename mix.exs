@@ -87,8 +87,8 @@ defmodule PhoenixKitInbox.MixProject do
       # PhoenixKit provides the Module behaviour, Settings API, RepoHelper, and
       # the migration helpers this module's own versioned migrations call into
       # (PhoenixKit.Migrations.Postgres.Helpers).
-      # Floor 3.12.0, ceiling open through every core 3.x.
-      pk_dep(:phoenix_kit, ">= 3.12.0 and < 4.0.0"),
+      # Floor 3.13.0, ceiling open through every core 3.x.
+      pk_dep(:phoenix_kit, ">= 3.13.0 and < 4.0.0"),
 
       # The module's own Gettext backend and its catalogues under priv/gettext.
       {:gettext, "~> 1.0"},

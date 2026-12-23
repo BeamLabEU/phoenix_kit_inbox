@@ -126,7 +126,7 @@ defmodule PhoenixKitInbox.Attachments do
   (`Libraries.create_system_library/2` `hidden: true`,
   `get_hidden_library_by_slug/1`) and `Storage.store_file_in_buckets/7`
   `dedup: false`. Core has had all of it, and the three below, since 3.5.0;
-  `mix.exs` requires 3.12.0. Without the hidden-library API every attachment is refused
+  `mix.exs` requires 3.13.0. Without the hidden-library API every attachment is refused
   with `{:error, :storage_unsupported}` (and a log line); messages without
   attachments are unaffected. Two of them are still looked up at run time,
   through the test seams (`:storage_libraries`, `:storage_module`), and each

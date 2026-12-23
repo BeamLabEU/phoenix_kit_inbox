@@ -50,7 +50,7 @@ def deps do
 end
 ```
 
-Requires PhoenixKit **3.12.0 or later** (`>= 3.12.0 and < 4.0.0`).
+Requires PhoenixKit **3.13.0 or later** (`>= 3.13.0 and < 4.0.0`).
 
 ```bash
 mix deps.get
@@ -289,7 +289,7 @@ Every file becomes a **snapshot** in the module's Storage library (slug `phoenix
 
 "Attach existing file" is core's media picker, limited to the user's own Media files (`UserMediaSelectorModal`); a system role (Owner, Admin) browses the whole library. Each pick is still checked, and a refused file is named only when the user may read it. A file uploaded *inside* the picker lands in Media first (as the picker does everywhere) and is snapshotted at send.
 
-**Requires** a PhoenixKit core with hidden system libraries (core #949) and `Storage.store_file_in_buckets/7` `dedup: false` — in core since 3.5.0; `mix.exs` requires 3.12.0 (`>= 3.12.0 and < 4.0.0`). Core also has `Storage.link_copy/3`, so snapshots share objects instead of copying (for uploads and host bytes it looks for a donor by checksum in Media, which has no index on `file_checksum`: the cost grows with Media), and managed libraries, so the library is shown in Media (below).
+**Requires** a PhoenixKit core with hidden system libraries (core #949) and `Storage.store_file_in_buckets/7` `dedup: false` — in core since 3.5.0; `mix.exs` requires 3.13.0 (`>= 3.13.0 and < 4.0.0`). Core also has `Storage.link_copy/3`, so snapshots share objects instead of copying (for uploads and host bytes it looks for a donor by checksum in Media, which has no index on `file_checksum`: the cost grows with Media), and managed libraries, so the library is shown in Media (below).
 
 Downloads go through the module's own route, `GET /admin/inbox/files/:attachment_uuid` (`route_module/0`), behind core's admin pipeline: the sender and anyone holding a non-deleted copy of the message get the file as a download, everyone else a 404.
 

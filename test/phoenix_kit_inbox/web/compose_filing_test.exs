@@ -3,7 +3,7 @@ defmodule PhoenixKitInbox.Web.ComposeFilingTest do
   Compose end to end on a core that links and files: an upload whose bytes
   already lie in Media, a saved draft (its snapshot in `Drafts`), the send
   (the snapshot in the message's own folder). Every core the `mix.exs` floor
-  (3.12.0) admits links and files.
+  (3.13.0) admits links and files.
   """
 
   use PhoenixKitInbox.LiveCase, async: false

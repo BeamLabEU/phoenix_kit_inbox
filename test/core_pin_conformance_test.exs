@@ -5,14 +5,14 @@ defmodule PhoenixKitInbox.CorePinConformanceTest do
   Guards the `:phoenix_kit` requirement against being re-narrowed to a
   single core MINOR.
 
-  The trap is the three-segment form: `~> 3.12.x` expands to
-  `>= 3.12.x and < 3.13.0`, so no 3.13 or later core satisfies it. The breakage
+  The trap is the three-segment form: `~> 3.13.x` expands to
+  `>= 3.13.x and < 3.14.0`, so no 3.14 or later core satisfies it. The breakage
   lands on consumers, not here — a host depending on both this module and a
   newer core minor gets an unsolvable dependency set and `mix deps.get`
   fails outright. Nothing else in this repo's own test run would notice,
   because the workspace always resolves the latest core.
 
-  The requirement is `>= 3.12.0 and < 4.0.0`. The floor is the minimum core
+  The requirement is `>= 3.13.0 and < 4.0.0`. The floor is the minimum core
   every PhoenixKit module requires. It carries hidden system libraries,
   `dedup: false`, `Storage.link_copy/3`, managed libraries,
   `Storage.relink_file/3` and `delete_unreferenced_keys/1` (all since 3.5.0).
@@ -24,9 +24,20 @@ defmodule PhoenixKitInbox.CorePinConformanceTest do
   is open through every core 3.x.
   """
 
-  @floor "3.12.0"
-  @must_admit ["3.12.0", "3.12.1", "3.13.0", "3.99.9"]
-  @must_reject ["2.0.0", "2.64.0", "2.99.4", "3.0.0", "3.5.0", "3.11.0", "3.11.9", "4.0.0"]
+  @floor "3.13.0"
+  @must_admit ["3.13.0", "3.13.1", "3.14.0", "3.99.9"]
+  @must_reject [
+    "2.0.0",
+    "2.64.0",
+    "2.99.4",
+    "3.0.0",
+    "3.5.0",
+    "3.11.0",
+    "3.11.9",
+    "3.12.0",
+    "3.12.9",
+    "4.0.0"
+  ]
 
   # `PHOENIX_KIT_PATH` swaps the pin for a path dep (`pk_dep/3` in mix.exs),
   # which carries no requirement to check.
@@ -43,7 +54,7 @@ defmodule PhoenixKitInbox.CorePinConformanceTest do
              "`:phoenix_kit` requirement #{inspect(requirement)} rejects core #{version}. " <>
                "A pin that excludes a core minor at or above the floor breaks `mix deps.get` " <>
                "for every host running this module alongside that core. Keep the floor " <>
-               "patch-precise and the ceiling open (`>= 3.12.0 and < 4.0.0`), never a " <>
+               "patch-precise and the ceiling open (`>= 3.13.0 and < 4.0.0`), never a " <>
                "three-segment `~>`."
     end
 
