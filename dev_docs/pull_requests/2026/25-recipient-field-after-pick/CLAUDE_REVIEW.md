@@ -30,12 +30,11 @@
 
 ## Findings
 
-### NITPICK — AGENTS.md does not mention the event (open, for after the merge)
+### NITPICK — AGENTS.md does not mention the event (fixed after the merge)
 
 "Content-Security-Policy" in `AGENTS.md` lists which browser behaviour comes from core and which from this package.
-The form now also depends on core's `phoenix_kit:set_input`; the README says so, AGENTS.md does not. One sentence
-beside `data-pki-keep-focus` is enough: a row that keeps the focus needs the event to empty its field. Not added
-here, because it would describe code that is not on `main` yet.
+The form now also depends on core's `phoenix_kit:set_input`; the README says so, AGENTS.md does not. Added
+beside `data-pki-keep-focus` once the PR was on `main`: a row that keeps the focus needs the event to empty its field.
 
 ### Accepted — Letters typed between the press and the answer are emptied too
 
