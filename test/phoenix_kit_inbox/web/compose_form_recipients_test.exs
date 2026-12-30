@@ -725,6 +725,118 @@ defmodule PhoenixKitInbox.Web.ComposeFormRecipientsTest do
     end
   end
 
+  describe "the field after a pick" do
+    # The press leaves the focus in the field, and LiveView does not change the
+    # text of a focused field: only the event can empty it.
+    @set_input "phoenix_kit:set_input"
+
+    test "is emptied in the browser too", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert_push_event(view, @set_input, %{id: "compose-demo-to-input", value: ""})
+      assert has_element?(view, "#compose-demo-to li[data-route=email]", "Anna Client")
+    end
+
+    test "keeps the text when the line is full and nobody was added", %{conn: conn} = ctx do
+      to = for n <- 1..20, do: %{address: "t#{n}@example.com", route: :email}
+      view = mount_form(ctx, conn, draft(to: to))
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert text_of(view, "#compose-demo-to-error") =~ "At most 20 addresses in To."
+      refute_push_event(view, @set_input, %{}, 50)
+      assert has_element?(view, "#compose-demo-to-input[value=ann]")
+    end
+
+    test "is emptied on the line picked for, in the compact layout too", %{conn: conn} = ctx do
+      cc = [%{address: "cc@example.com", route: :email}]
+      extra = %{recipient_sources: [ClientSource], compact: true}
+      view = mount_form(ctx, conn, draft(cc: cc), extra)
+      type_into(view, "cc", "ann")
+      [id] = suggestion_ids(view, "cc")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert_push_event(view, @set_input, %{id: "compose-demo-cc-input", value: ""})
+    end
+
+    test "is emptied when the host's list was opened over typed text", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      forge(view, "toggle_picker", %{"role" => "to"})
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert_push_event(view, @set_input, %{id: "compose-demo-to-input", value: ""})
+    end
+
+    test "is not touched when the line is full, so the reason stays", %{conn: conn} = ctx do
+      to = for n <- 1..20, do: %{address: "t#{n}@example.com", route: :email}
+      view = mount_form(ctx, conn, draft(to: to))
+      forge(view, "toggle_picker", %{"role" => "to"})
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      refute_push_event(view, @set_input, %{}, 50)
+      assert text_of(view, "#compose-demo-to-error") =~ "At most 20 addresses in To."
+    end
+
+    test "is not touched when the entry has no address and nobody was added",
+         %{conn: conn} = ctx do
+      draft = draft(context: %{offered: [%{label: "Gone", user: Ecto.UUID.generate()}]})
+      view = mount_form(ctx, conn, draft, %{recipient_sources: [OffersAccountSource]})
+      forge(view, "toggle_picker", %{"role" => "to"})
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      refute_push_event(view, @set_input, %{}, 50)
+      assert suggestion_ids(view, "to") == [id]
+    end
+
+    test "its echo does not close a list opened since then", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+      forge(view, "pick", %{"id" => id})
+      forge(view, "toggle_picker", %{"role" => "to"})
+      assert [_ | _] = suggestion_ids(view, "to")
+
+      forge(view, "suggest", %{"role" => "to", "query" => ""})
+
+      assert [_ | _] = suggestion_ids(view, "to")
+    end
+
+    test "deleting the typed text closes its list", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      assert [_] = suggestion_ids(view, "to")
+
+      type_into(view, "to", "")
+
+      assert suggestion_ids(view, "to") == []
+      assert has_element?(view, "#compose-demo-to-input:not([value=ann])")
+    end
+
+    test "an empty search takes away its own line's error only", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft(cc: [%{address: "cc@example.com", route: :email}]))
+      add_by_hand(view, "to", "not an address")
+      forge(view, "suggest", %{"role" => "cc", "query" => ""})
+      assert has_element?(view, "#compose-demo-to-error")
+
+      forge(view, "suggest", %{"role" => "to", "query" => ""})
+      refute has_element?(view, "#compose-demo-to-error")
+    end
+  end
+
   describe "the picker of the host's lists" do
     test "removing the host sources invalidates an open picker's entries",
          %{conn: conn} = ctx do
