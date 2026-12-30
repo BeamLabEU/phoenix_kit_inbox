@@ -725,6 +725,59 @@ defmodule PhoenixKitInbox.Web.ComposeFormRecipientsTest do
     end
   end
 
+  describe "the field after a pick" do
+    # The press leaves the focus in the field, and LiveView does not change the
+    # text of a focused field: only the event can empty it.
+    @set_input "phoenix_kit:set_input"
+
+    test "is emptied in the browser too", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert_push_event(view, @set_input, %{id: "compose-demo-to-input", value: ""})
+      assert has_element?(view, "#compose-demo-to li[data-route=email]", "Anna Client")
+    end
+
+    test "keeps the text when the line is full and nobody was added", %{conn: conn} = ctx do
+      to = for n <- 1..20, do: %{address: "t#{n}@example.com", route: :email}
+      view = mount_form(ctx, conn, draft(to: to))
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      assert text_of(view, "#compose-demo-to-error") =~ "At most 20 addresses in To."
+      refute_push_event(view, @set_input, %{}, 50)
+      assert has_element?(view, "#compose-demo-to-input[value=ann]")
+    end
+
+    test "a pick from the host's lists touches no field", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      forge(view, "toggle_picker", %{"role" => "to"})
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      refute_push_event(view, @set_input, %{}, 50)
+    end
+
+    test "its echo does not close a list opened since then", %{conn: conn} = ctx do
+      view = mount_form(ctx, conn, draft())
+      type_into(view, "to", "ann")
+      [id] = suggestion_ids(view, "to")
+      forge(view, "pick", %{"id" => id})
+      forge(view, "toggle_picker", %{"role" => "to"})
+      assert [_ | _] = suggestion_ids(view, "to")
+
+      forge(view, "suggest", %{"role" => "to", "query" => ""})
+
+      assert [_ | _] = suggestion_ids(view, "to")
+    end
+  end
+
   describe "the picker of the host's lists" do
     test "removing the host sources invalidates an open picker's entries",
          %{conn: conn} = ctx do

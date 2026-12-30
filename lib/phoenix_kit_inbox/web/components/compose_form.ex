@@ -1013,8 +1013,15 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   def handle_event("suggest", %{"role" => role, "query" => query}, socket)
       when is_binary(role) and is_binary(query) do
     case role_atom(role) do
-      {:ok, role} -> {:noreply, suggest(socket, role, query)}
-      :error -> {:noreply, socket}
+      {:ok, role} ->
+        # Empty before and now: the echo of `empty_field/2`. It asks nothing,
+        # and a menu opened since then stays open.
+        if query == "" and socket.assigns.inputs[role] == "",
+          do: {:noreply, socket},
+          else: {:noreply, suggest(socket, role, query)}
+
+      :error ->
+        {:noreply, socket}
     end
   end
 
@@ -1032,9 +1039,10 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   # list voids the old ids, so a click from a list that has already been
   # replaced does nothing.
   def handle_event("pick", %{"id" => id}, socket) when is_binary(id) do
-    with %{role: role, items: items} <- socket.assigns.list,
+    with %{role: role, kind: kind, items: items} <- socket.assigns.list,
          %{entry: entry} <- Enum.find(items, &(&1.id == id)) do
-      {:noreply, add_entry(socket, role, entry)}
+      socket = add_entry(socket, role, entry)
+      {:noreply, if(kind == :typed, do: empty_field(socket, role), else: socket)}
     else
       _ -> {:noreply, socket}
     end
@@ -2138,6 +2146,20 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
       recipient_error: nil
     )
     |> refresh_summary()
+  end
+
+  # A press on a typed suggestion leaves the focus in the field
+  # (`data-pki-keep-focus`), and LiveView never changes the text of a focused
+  # field: the letters typed for the search would stay after the chip. The
+  # browser is told to empty it. A person who was not added (the line is full)
+  # leaves the text as it is.
+  defp empty_field(%{assigns: %{id: id, inputs: inputs}} = socket, role) do
+    if inputs[role] == "" do
+      field = "compose-#{id}-#{role}-input"
+      push_event(socket, "phoenix_kit:set_input", %{id: field, value: ""})
+    else
+      socket
+    end
   end
 
   defp same_person?(%{user: user}, %{user: user}) when is_binary(user), do: true
