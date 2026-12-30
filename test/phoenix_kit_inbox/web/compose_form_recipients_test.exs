@@ -789,6 +789,19 @@ defmodule PhoenixKitInbox.Web.ComposeFormRecipientsTest do
       assert text_of(view, "#compose-demo-to-error") =~ "At most 20 addresses in To."
     end
 
+    test "is not touched when the entry has no address and nobody was added",
+         %{conn: conn} = ctx do
+      draft = draft(context: %{offered: [%{label: "Gone", user: Ecto.UUID.generate()}]})
+      view = mount_form(ctx, conn, draft, %{recipient_sources: [OffersAccountSource]})
+      forge(view, "toggle_picker", %{"role" => "to"})
+      [id] = suggestion_ids(view, "to")
+
+      forge(view, "pick", %{"id" => id})
+
+      refute_push_event(view, @set_input, %{}, 50)
+      assert suggestion_ids(view, "to") == [id]
+    end
+
     test "its echo does not close a list opened since then", %{conn: conn} = ctx do
       view = mount_form(ctx, conn, draft())
       type_into(view, "to", "ann")

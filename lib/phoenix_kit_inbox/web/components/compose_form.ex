@@ -2155,10 +2155,10 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   # A press on a suggestion can leave the focus in the field
   # (`data-pki-keep-focus`), and LiveView does not change the text of a focused
   # field: the letters typed for the search would stay after the chip. The
-  # browser is told to empty it, unless the pick kept the text or was refused:
-  # the empty search that follows would take the reason off the screen.
-  defp empty_field(%{assigns: %{id: id} = assigns} = socket, role) do
-    if assigns.inputs[role] == "" and is_nil(assigns.recipient_error) do
+  # browser is told to empty it. Only a pick that used the text closes the list
+  # (`finish_add/2`); after a refused one the text and the reason stay.
+  defp empty_field(%{assigns: %{id: id, list: list}} = socket, role) do
+    if is_nil(list) do
       field = "compose-#{id}-#{role}-input"
       push_event(socket, "phoenix_kit:set_input", %{id: field, value: ""})
     else
