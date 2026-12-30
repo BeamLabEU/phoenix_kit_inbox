@@ -1014,10 +1014,10 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
       when is_binary(role) and is_binary(query) do
     case role_atom(role) do
       {:ok, role} ->
-        # Empty before and now: the echo of `empty_field/2`. It asks nothing,
-        # and a menu opened since then stays open.
+        # Empty before and now, as after `empty_field/2`: there is nothing to
+        # search for, and a list opened since then stays open.
         if query == "" and socket.assigns.inputs[role] == "",
-          do: {:noreply, socket},
+          do: {:noreply, clear_error(socket, role)},
           else: {:noreply, suggest(socket, role, query)}
 
       :error ->
@@ -1039,10 +1039,9 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
   # list voids the old ids, so a click from a list that has already been
   # replaced does nothing.
   def handle_event("pick", %{"id" => id}, socket) when is_binary(id) do
-    with %{role: role, kind: kind, items: items} <- socket.assigns.list,
+    with %{role: role, items: items} <- socket.assigns.list,
          %{entry: entry} <- Enum.find(items, &(&1.id == id)) do
-      socket = add_entry(socket, role, entry)
-      {:noreply, if(kind == :typed, do: empty_field(socket, role), else: socket)}
+      {:noreply, socket |> add_entry(role, entry) |> empty_field(role)}
     else
       _ -> {:noreply, socket}
     end
@@ -2138,6 +2137,11 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
     |> finish_add(role)
   end
 
+  defp clear_error(%{assigns: %{recipient_error: {role, _}}} = socket, role),
+    do: assign(socket, recipient_error: nil)
+
+  defp clear_error(socket, _role), do: socket
+
   defp finish_add(socket, role) do
     socket
     |> assign(
@@ -2148,13 +2152,13 @@ defmodule PhoenixKitInbox.Web.Components.ComposeForm do
     |> refresh_summary()
   end
 
-  # A press on a typed suggestion leaves the focus in the field
-  # (`data-pki-keep-focus`), and LiveView never changes the text of a focused
+  # A press on a suggestion can leave the focus in the field
+  # (`data-pki-keep-focus`), and LiveView does not change the text of a focused
   # field: the letters typed for the search would stay after the chip. The
-  # browser is told to empty it. A person who was not added (the line is full)
-  # leaves the text as it is.
-  defp empty_field(%{assigns: %{id: id, inputs: inputs}} = socket, role) do
-    if inputs[role] == "" do
+  # browser is told to empty it, unless the pick kept the text or was refused:
+  # the empty search that follows would take the reason off the screen.
+  defp empty_field(%{assigns: %{id: id} = assigns} = socket, role) do
+    if assigns.inputs[role] == "" and is_nil(assigns.recipient_error) do
       field = "compose-#{id}-#{role}-input"
       push_event(socket, "phoenix_kit:set_input", %{id: field, value: ""})
     else
