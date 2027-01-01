@@ -5,6 +5,17 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 0.8.1 - 2027-01-01
+
+### Changed
+
+- **Core floor raised to `>= 3.14.1 and < 4.0.0`** (was `>= 3.12.0`). A host on an older core updates core together with this release.
+- JSON goes through Elixir's built-in `JSON` instead of Jason.
+
+### Fixed
+
+- **The letters typed into a recipient field go away once a suggestion is picked** (#25). They stayed after the new recipient, and the next search ran with them. A pick from the host's own lists clears them too; a pick that added nobody leaves the text and its message alone.
+
 ## 0.8.0 - 2026-12-12
 
 PhoenixKit 3.12.0 is the minimum core. PR #24 and its review fixes.

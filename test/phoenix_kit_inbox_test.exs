@@ -20,7 +20,7 @@ defmodule PhoenixKitInboxTest do
 
   test "the module, Hex package and latest changelog entry agree on the version" do
     version = PhoenixKitInbox.version()
-    assert version == "0.8.0"
+    assert version == "0.8.1"
     assert version == Mix.Project.config()[:version]
 
     changelog = File.read!(Path.expand("../CHANGELOG.md", __DIR__))
